@@ -106,7 +106,7 @@ We do not use the UN Parallel Corpus because another group trains on it.
 | `bonus/facts_graph/` | Facts translated through an entity–relation graph |
 | `bonus/subtitles/` | Subtitle scenes with a dramatic reveal |
 | `bonus/cross_group/` | Test written for another group, and their test run on our pair |
-| `outputs/` | Every model output as JSONL, with settings, seed and date |
+| `outputs/` | Every model output as JSONL, named `<ar-zh or zh-ar>_<direct, pivot or adapter>.jsonl`, one line per test item with at least `id` and `output` (pivot files also keep `english_pivot`), plus settings, seed and date |
 | `results/` | Tables produced by scripts only. Never edited by hand |
 | `notebooks/` | Notebooks that run without manual file uploads |
 | `tests/` | Tests for the data pipeline and the evaluation |
@@ -120,6 +120,8 @@ Empty folders hold a `.gitkeep` file so git keeps them. It is deleted once the f
 python src/load_test.py verify      # check the frozen test set (also caches it for clean.py)
 python src/prepare_raw.py           # data/opus_download/ -> data/raw/  (needs the OPUS downloads)
 python src/clean.py                 # data/raw/ -> data/clean/ and data/cleaning_log.csv.gz
+python src/metrics.py               # outputs/ -> results/metrics.csv, results/significance.csv
+.venv-comet/bin/python src/comet_score.py   # outputs/ -> results/comet.csv (COMET environment)
 pytest                              # run the tests
 ```
 
