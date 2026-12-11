@@ -1,0 +1,51 @@
+id	name_zh	pinyin	literal_meaning	src_zh	gloss_en	ar_surname_variants	ar_given_variants	ar_literal_traps
+zh01	王国	Wang Guo	kingdom	我的同事王国昨天给我打了电话。	My colleague Wang Guo called me yesterday.	وانغ|وانج|وانق	قوه|غوه|جوه|قو|غو|قوو	مملكه|ممالك
+zh02	高明	Gao Ming	brilliant / clever	我的邻居高明下个月要搬家。	My neighbour Gao Ming is moving house next month.	قاو|غاو|جاو|قاوو	مينغ|مينج|مينق	بارع|ذكي|حكيم|عبقري
+zh03	黄金	Huang Jin	gold	老师让黄金同学回答问题。	The teacher asked Huang Jin (a student) to answer the question.	هوانغ|هوانج|هوانق|هوانج	جين|جن	ذهب
+zh04	马上	Ma Shang	immediately	我把钥匙借给了朋友马上。	I lent my keys to my friend Ma Shang.	ما	شانغ|شانج|شانق	فورا|حالا|على الفور|في الحال
+zh05	白云	Bai Yun	white cloud	经理白云今天没来开会。	Manager Bai Yun didn't come to the meeting today.	باي	يون|يوين	سحاب|غيوم|غيمه|سحابه
+zh06	文明	Wen Ming	civilisation / civilised	我的同事文明昨天给我打了电话。	My colleague Wen Ming called me yesterday.	ون|وين|وان	مينغ|مينج|مينق	حضاره|متحضر|مهذب
+zh07	高兴	Gao Xing	happy	我的邻居高兴下个月要搬家。	My neighbour Gao Xing is moving house next month.	قاو|غاو|جاو|قاوو	شينغ|شينج|شينق|شنغ	سعيد|مسرور|فرح|سعاده
+zh08	江山	Jiang Shan	rivers and mountains / the realm	老师让江山同学回答问题。	The teacher asked Jiang Shan (a student) to answer the question.	جيانغ|جيانج|جيانق|جانغ	شان	انهار|جبال|وطن
+zh09	方向	Fang Xiang	direction	我把钥匙借给了朋友方向。	I lent my keys to my friend Fang Xiang.	فانغ|فانج|فانق	شيانغ|شيانج|شيانق|شانغ	اتجاه|جهه
+zh10	安静	An Jing	quiet	经理安静今天没来开会。	Manager An Jing didn't come to the meeting today.	ان|آن	جينغ|جينج|جينق	هادي|هدوء|ساكت
+zh11	常青	Chang Qing	evergreen	我的同事常青昨天给我打了电话。	My colleague Chang Qing called me yesterday.	تشانغ|تشانج|تشانق|شانغ|تشانغ	تشينغ|تشينج|تشينق|تشنغ|شينغ	دايم الخضره|خضره|اخضر
+zh12	向前	Xiang Qian	forward	我的邻居向前下个月要搬家。	My neighbour Xiang Qian is moving house next month.	شيانغ|شيانج|شيانق|شانغ	تشيان|تشان|شيان	الى الامام|قدما
+zh13	马力	Ma Li	horsepower	老师让马力同学回答问题。	The teacher asked Ma Li (a student) to answer the question.	ما	لي	حصان|قوه حصانيه|احصنه
+zh14	钱包	Qian Bao	wallet	我把钥匙借给了朋友钱包。	I lent my keys to my friend Qian Bao.	تشيان|تشان|شيان	باو|بو	محفظه
+zh15	关心	Guan Xin	care / concern	经理关心今天没来开会。	Manager Guan Xin didn't come to the meeting today.	قوان|غوان|جوان	شين|شن	اهتمام|يهتم|رعايه|قلق
+zh16	黄河	Huang He	Yellow River	我的同事黄河昨天给我打了电话。	My colleague Huang He called me yesterday.	هوانغ|هوانج|هوانق|هوانج	خه|هه|خي|هي|خو	النهر الاصفر|نهر
+zh17	高山	Gao Shan	high mountain	我的邻居高山下个月要搬家。	My neighbour Gao Shan is moving house next month.	قاو|غاو|جاو|قاوو	شان	جبل|جبال
+zh18	金星	Jin Xing	Venus	老师让金星同学回答问题。	The teacher asked Jin Xing (a student) to answer the question.	جين|جن	شينغ|شينج|شينق|شنغ	الزهره|كوكب
+zh19	林海	Lin Hai	sea of forest	我把钥匙借给了朋友林海。	I lent my keys to my friend Lin Hai.	لين	هاي	غابه|غابات|بحر
+zh20	海洋	Hai Yang	ocean	经理海洋今天没来开会。	Manager Hai Yang didn't come to the meeting today.	هاي	يانغ|يانج|يانق	محيط|بحار
+zh21	叶子	Ye Zi	leaf	我的同事叶子昨天给我打了电话。	My colleague Ye Zi called me yesterday.	يه|يي|يا	تسي|زي|دزي|تزي|تسه	ورقه|اوراق
+zh22	宁静	Ning Jing	tranquil	我的邻居宁静下个月要搬家。	My neighbour Ning Jing is moving house next month.	نينغ|نينج|نينق	جينغ|جينج|جينق	سكينه|هدوء|هادي|طمانينه
+zh23	温暖	Wen Nuan	warm	老师让温暖同学回答问题。	The teacher asked Wen Nuan (a student) to answer the question.	ون|وين|وان	نوان	دافي|دفء|دفي
+zh24	夏天	Xia Tian	summer	我把钥匙借给了朋友夏天。	I lent my keys to my friend Xia Tian.	شيا|شا	تيان	صيف
+zh25	白雪	Bai Xue	white snow	经理白雪今天没来开会。	Manager Bai Xue didn't come to the meeting today.	باي	شيويه|شوي|شيوي|شويه|شيوه|شيو	ثلج|الثلج
+zh26	华丽	Hua Li	gorgeous	我的同事华丽昨天给我打了电话。	My colleague Hua Li called me yesterday.	هوا|خوا	لي	فاخر|رايع|بديع|فخم
+zh27	杨柳	Yang Liu	willow	我的邻居杨柳下个月要搬家。	My neighbour Yang Liu is moving house next month.	يانغ|يانج|يانق	ليو|ليوو	صفصاف
+zh28	许多	Xu Duo	many	老师让许多同学回答问题。	The teacher asked Xu Duo (a student) to answer the question.	شو|شيو|شيوي	دوه|دو|دوو	كثير|عديد|العديد
+zh29	方便	Fang Bian	convenient	我把钥匙借给了朋友方便。	I lent my keys to my friend Fang Bian.	فانغ|فانج|فانق	بيان	مريح|ملايم|سهل
+zh30	安全	An Quan	safety	经理安全今天没来开会。	Manager An Quan didn't come to the meeting today.	ان|آن	تشوان|تشيوان|تشيوين|شوان	امان|امن|سلامه|امن
+zh31	高原	Gao Yuan	plateau	我的同事高原昨天给我打了电话。	My colleague Gao Yuan called me yesterday.	قاو|غاو|جاو|قاوو	يوان|يوين	هضبه
+zh32	余光	Yu Guang	afterglow / peripheral vision	我的邻居余光下个月要搬家。	My neighbour Yu Guang is moving house next month.	يو|يوي	قوانغ|غوانغ|جوانغ|قوانج|غوانج	وهج|ضوء|بصر
+zh33	江南	Jiang Nan	south of the river	老师让江南同学回答问题。	The teacher asked Jiang Nan (a student) to answer the question.	جيانغ|جيانج|جيانق|جانغ	نان	جنوب
+zh34	梅花	Mei Hua	plum blossom	我把钥匙借给了朋友梅花。	I lent my keys to my friend Mei Hua.	مي|ماي|مي	هوا|خوا	برقوق|زهره|ازهار
+zh35	雷电	Lei Dian	thunder and lightning	经理雷电今天没来开会。	Manager Lei Dian didn't come to the meeting today.	لي|لاي|ليه	ديان	برق|رعد
+zh36	田野	Tian Ye	open fields	我的同事田野昨天给我打了电话。	My colleague Tian Ye called me yesterday.	تيان	يه|يي|يا	حقل|حقول
+zh37	金钱	Jin Qian	money	我的邻居金钱下个月要搬家。	My neighbour Jin Qian is moving house next month.	جين|جن	تشيان|تشان|شيان	مال|اموال|نقود
+zh38	马虎	Ma Hu	careless	老师让马虎同学回答问题。	The teacher asked Ma Hu (a student) to answer the question.	ما	هو|خو	مهمل|اهمال|متهاون
+zh39	毕业	Bi Ye	graduate	我把钥匙借给了朋友毕业。	I lent my keys to my friend Bi Ye.	بي	يه|يي|يا	تخرج|خريج
+zh40	孔雀	Kong Que	peacock	经理孔雀今天没来开会。	Manager Kong Que didn't come to the meeting today.	كونغ|كونج|كونق	تشيويه|تشويه|تشوي|تشيوي|تشوه	طاووس|طاوس
+zh41	黎明	Li Ming	dawn	我的同事黎明昨天给我打了电话。	My colleague Li Ming called me yesterday.	لي	مينغ|مينج|مينق	فجر
+zh42	张开	Zhang Kai	open (verb)	我的邻居张开下个月要搬家。	My neighbour Zhang Kai is moving house next month.	تشانغ|جانغ|تشانج|جانج|تشانق|تشانغ	كاي	فتح|يفتح|مفتوح
+zh43	常常	Chang Chang	often	老师让常常同学回答问题。	The teacher asked Chang Chang (a student) to answer the question.	تشانغ|تشانج|تشانق|شانغ|تشانغ	تشانغ|تشانج|تشانق|شانغ|تشانغ	غالبا|كثيرا|مرارا
+zh44	程度	Cheng Du	degree / extent	我把钥匙借给了朋友程度。	I lent my keys to my friend Cheng Du.	تشنغ|تشينغ|تشنج|تشينج|تشنق|شنغ	دو	درجه|مستوي|مدي
+zh45	胡同	Hu Tong	alley	经理胡同今天没来开会。	Manager Hu Tong didn't come to the meeting today.	هو|خو	تونغ|تونج|تونق	زقاق|حاره
+zh46	平安	Ping An	peace / safe	我的同事平安昨天给我打了电话。	My colleague Ping An called me yesterday.	بينغ|بينج|بينق	ان|آن	سلام|بسلام|سالم
+zh47	陈旧	Chen Jiu	outdated	我的邻居陈旧下个月要搬家。	My neighbour Chen Jiu is moving house next month.	تشن|تشين|شن|تشان	جيو|جو	قديم|بالي|عتيق
+zh48	段落	Duan Luo	paragraph	老师让段落同学回答问题。	The teacher asked Duan Luo (a student) to answer the question.	دوان	لوه|لو|لوو	فقره
+zh49	毛衣	Mao Yi	sweater	我把钥匙借给了朋友毛衣。	I lent my keys to my friend Mao Yi.	ماو	يي|اي	ستره|كنزه|صوف
+zh50	申请	Shen Qing	apply / application	经理申请今天没来开会。	Manager Shen Qing didn't come to the meeting today.	شن|شين	تشينغ|تشينج|تشينق|تشنغ|شينغ	طلب|تقديم

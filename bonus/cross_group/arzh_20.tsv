@@ -1,0 +1,21 @@
+id	src_lang	tgt_lang	src	gloss_en	names	numbers
+nn01	ar	zh	دفع أحمد 350 دولارًا مقابل التذكرة.	Ahmad paid 350 dollars for the ticket.	艾哈迈德|阿哈迈德|艾哈麦德|艾哈迈得	350
+nn02	ar	zh	وُلدت فاطمة عام 1999 في القاهرة.	Fatima was born in 1999 in Cairo.	法蒂玛|法蒂马|法提玛;开罗	1999
+nn03	ar	zh	قطع خالد 42 كيلومترًا في 7 ساعات.	Khalid covered 42 km in 7 hours.	哈立德|哈利德|哈里德	42;7
+nn04	ar	zh	يعيش في دبي نحو 3.6 مليون نسمة.	About 3.6 million people live in Dubai.	迪拜	3600000|3.6
+nn05	ar	zh	اتصلت ليلى بيوسف الساعة 8:15 صباحًا.	Layla called Yusuf at 8:15 a.m.	莱拉|蕾拉|莱伊拉|莱莉;优素福|尤素福|尤瑟夫|约瑟夫	8;15
+nn06	ar	zh	اشترى عمر 12 كتابًا من مكتبة في عمّان.	Omar bought 12 books from a bookshop in Amman.	奥马尔|欧麦尔|奥马|乌马尔;安曼	12
+nn07	ar	zh	استأجر إبراهيم غرفة مساحتها 24 مترًا مربعًا مقابل 1500 ريال شهريًا.	Ibrahim rented a 24 m² room for 1500 riyals a month.	易卜拉欣|伊卜拉欣|易卜拉辛	24;1500
+nn08	ar	zh	سافرت مريم من جدة إلى إسطنبول في 6 أكتوبر 2025.	Maryam travelled from Jeddah to Istanbul on 6 October 2025.	玛丽亚姆|麦尔彦|玛利亚姆|梅尔耶姆|玛丽亚;吉达;伊斯坦布尔	6;2025
+nn09	ar	zh	حصل الطالب حسن على 87 من 100 في الامتحان.	The student Hasan got 87 out of 100 in the exam.	哈桑	87;100
+nn10	ar	zh	تبرّع سعيد بمبلغ 20000 دينار لمستشفى في البصرة.	Said donated 20,000 dinars to a hospital in Basra.	赛义德|赛伊德|萨伊德|萨义德;巴士拉	20000
+nn11	zh	ar	李伟花了2,480元买了一部手机。	Li Wei spent 2,480 yuan on a phone.	لي وي|لي واي	2480
+nn12	zh	ar	张丽于2003年出生在成都。	Zhang Li was born in Chengdu in 2003.	تشانغ لي|جانغ لي|تشانج لي;تشنغدو|تشنغ دو|شنغدو|تشينغدو	2003
+nn13	zh	ar	王芳每天跑5公里，坚持了3年。	Wang Fang runs 5 km every day and has kept it up for 3 years.	وانغ فانغ|وانغ فانج|وانج فانج	5;3
+nn14	zh	ar	刘洋的公司有一千二百名员工。	Liu Yang's company has 1,200 employees.	ليو يانغ|ليو يانج	1200
+nn15	zh	ar	陈静在上海住了十五年。	Chen Jing has lived in Shanghai for 15 years.	تشن جينغ|تشين جينغ|تشن جينج|تشين جينج;شانغهاي|شنغهاي|شانغ هاي	15
+nn16	zh	ar	赵磊下午3点40分到达北京。	Zhao Lei arrived in Beijing at 3:40 p.m.	تشاو لي|جاو لي|تشاو لاي;بكين	3;40
+nn17	zh	ar	孙悦的考试成绩是92.5分。	Sun Yue's exam score was 92.5.	سون يويه|سون يوي|صن يوه|سون يوه	92.5
+nn18	zh	ar	周杰把37本书捐给了学校。	Zhou Jie donated 37 books to the school.	تشو جيه|جو جيه|تشو جي|تشاو جيه	37
+nn19	zh	ar	吴敏给马丽转了6,000元。	Wu Min transferred 6,000 yuan to Ma Li.	وو مين;ما لي	6000
+nn20	zh	ar	黄海在第18届比赛中获得第2名。	Huang Hai came 2nd in the 18th competition.	هوانغ هاي|هوانج هاي	18;2
