@@ -1,0 +1,50 @@
+{
+  "seed": 42,
+  "labse_filter": false,
+  "flores_overlap_checked": true,
+  "train_pairs": 50000,
+  "dev_pairs": 1000,
+  "per_corpus": {
+    "news_commentary": {
+      "raw": 77716,
+      "removed_empty": 6412,
+      "kept_after_rules": 70831,
+      "removed_too_long": 77,
+      "removed_bad_ratio": 110,
+      "fixed_markup": 33,
+      "removed_zh_script": 245,
+      "removed_ar_script": 23,
+      "removed_dup_source": 8,
+      "removed_duplicate": 10,
+      "train": 25000,
+      "dev": 500
+    },
+    "ted2020": {
+      "raw": 395305,
+      "kept_after_rules": 380764,
+      "fixed_markup": 194,
+      "removed_bad_ratio": 853,
+      "removed_empty": 3754,
+      "removed_too_long": 84,
+      "removed_duplicate": 2445,
+      "removed_zh_script": 3323,
+      "removed_dup_source": 3865,
+      "removed_ar_script": 217,
+      "train": 20000,
+      "dev": 500
+    },
+    "opensubtitles": {
+      "raw": 300188,
+      "removed_ar_script": 1470,
+      "kept_after_rules": 243418,
+      "removed_dup_source": 23435,
+      "fixed_markup": 49419,
+      "removed_duplicate": 4005,
+      "removed_bad_ratio": 5581,
+      "removed_zh_script": 22074,
+      "removed_empty": 205,
+      "train": 5000,
+      "dev": 0
+    }
+  }
+}

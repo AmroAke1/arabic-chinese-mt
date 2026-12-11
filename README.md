@@ -65,7 +65,17 @@ Seed: **42** everywhere (Python, NumPy, PyTorch, data sampling, A/B assignment).
 
 ### Training data: OPUS Arabic–Chinese (stored in this repository)
 
-Raw data from [OPUS](https://opus.nlpl.eu): News-Commentary, TED2020 and OpenSubtitles (Arabic–Chinese). OpenSubtitles data comes from [opensubtitles.org](http://www.opensubtitles.org/). Raw files are in `data/raw/`, cleaned files in `data/clean/`, and every removed pair with its reason in `data/cleaning_log.csv`.
+Raw data from [OPUS](https://opus.nlpl.eu), Moses format. OpenSubtitles data comes from [opensubtitles.org](http://www.opensubtitles.org/).
+
+| Corpus | OPUS version | Pairs in OPUS | Committed in `data/raw/` |
+| --- | --- | --- | --- |
+| News-Commentary (ar–zh) | v16 | 77,716 | All pairs |
+| TED2020 (ar–zh_cn) | v1 | 395,305 | All pairs |
+| OpenSubtitles (ar–zh_cn) | v2018 | 7,813,702 | Whole movies chosen at random (seed 42) up to 300,000 pairs |
+
+The full downloads are over GitHub's 100 MB limit, so they stay in `data/opus_download/` (git-ignored). `src/prepare_raw.py` copies them into `data/raw/<corpus>.tsv.gz` without changing the text (tab characters become spaces so the TSV stays valid). OpenSubtitles keeps whole movies so subtitle scenes stay intact.
+
+`src/clean.py` turns `data/raw/` into `data/clean/`. Each rule fixes a real problem: subtitle markup, empty lines, wrong language or script, over-long lines, misaligned pairs (length ratio), overlap with the FLORES+ test set, and duplicates. An optional LaBSE similarity check removes pairs whose meanings don't match. Every removed or fixed pair is listed with its reason in `data/cleaning_log.csv.gz`, and counts per rule are in `data/clean/stats.json`. The training set takes 25,000 News-Commentary, 20,000 TED2020 and 5,000 OpenSubtitles pairs, plus a 1,000-pair dev set.
 
 We do not use the UN Parallel Corpus because another group trains on it.
 
@@ -86,8 +96,9 @@ We do not use the UN Parallel Corpus because another group trains on it.
 | `requirements-comet.txt` | Pinned packages for the separate COMET environment |
 | `.gitignore` | Keeps caches, the FLORES+ download and Python bytecode out of git |
 | `contributions/` | One file per member: `<NAME>_<STUDENT_ID>_<GITHUB_USERNAME>.md` |
-| `data/raw/` | Training data as downloaded from OPUS |
-| `data/clean/` | Training data after cleaning |
+| `data/raw/` | Training data from OPUS, text unchanged, one `.tsv.gz` per corpus |
+| `data/clean/` | Cleaned training and dev sets, plus `stats.json` with counts per rule |
+| `data/cleaning_log.csv.gz` | Every removed or fixed pair, with the rule that caught it |
 | `data/test/` | Frozen FLORES+ test IDs and manifest (text not stored, see above) |
 | `src/` | Code: test-set loader, translation, cleaning, metrics, adapter training |
 | `judge/` | Judge prompts, the sealed A/B mapping, judgments for all rounds, calibration labels |
@@ -106,7 +117,9 @@ Empty folders hold a `.gitkeep` file so git keeps them. It is deleted once the f
 ## Reproduce
 
 ```bash
-python src/load_test.py verify      # check the frozen test set
+python src/load_test.py verify      # check the frozen test set (also caches it for clean.py)
+python src/prepare_raw.py           # data/opus_download/ -> data/raw/  (needs the OPUS downloads)
+python src/clean.py                 # data/raw/ -> data/clean/ and data/cleaning_log.csv.gz
 pytest                              # run the tests
 ```
 

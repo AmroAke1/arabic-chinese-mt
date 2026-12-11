@@ -11,6 +11,9 @@ __pycache__/
 # FLORES+ text: gated, must not be re-hosted (see README)
 data/test/flores_cache/
 
+# Full OPUS downloads (over GitHub's 100 MB limit); data/raw/ holds the committed copies
+data/opus_download/
+
 # Hugging Face model downloads
 hf_cache/
 
