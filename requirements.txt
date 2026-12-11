@@ -1,0 +1,18 @@
+# Main environment. Python 3.12. Checked to resolve on 2026-12-11.
+# COMET is in requirements-comet.txt because it needs transformers<5 and numpy<2.
+torch==2.15.0
+transformers==5.27.0
+sentencepiece==0.2.3
+tokenizers==0.23.3
+safetensors==0.8.0
+datasets==5.2.0
+huggingface-hub==2.7.0
+accelerate==1.16.0
+peft==0.22.0
+sacrebleu==2.6.0
+sentence-transformers==6.3.0
+scikit-learn==1.10.0
+scipy==1.18.1
+pandas==3.1.2
+numpy==2.5.5
+pytest==9.2.0

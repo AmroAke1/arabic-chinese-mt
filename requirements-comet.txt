@@ -1,0 +1,17 @@
+# Separate COMET environment. Python 3.12. Checked to resolve on 2026-12-11.
+# unbabel-comet 2.2.7 requires transformers<5, numpy<2 and huggingface-hub<1.
+unbabel-comet==2.2.7
+torch==2.15.0
+transformers==4.57.6
+tokenizers==0.22.2
+huggingface-hub==0.36.2
+numpy==1.26.4
+scipy==1.17.1
+pandas==3.0.6
+sentencepiece==0.2.3
+sacrebleu==2.6.0
+pytorch-lightning==2.6.6
+torchmetrics==0.10.3
+protobuf==4.25.9
+jsonargparse==3.13.1
+entmax==1.3

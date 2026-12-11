@@ -1,0 +1,18 @@
+# Python bytecode and caches
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+.venv-comet/
+
+# FLORES+ text: gated, must not be re-hosted (see README)
+data/test/flores_cache/
+
+# Hugging Face model downloads
+hf_cache/
+
+# Secrets
+.env

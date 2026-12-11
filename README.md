@@ -1,0 +1,121 @@
+# Arabic ↔ Chinese machine translation: direct vs. English pivot
+
+COE025 Project 4. We translate Modern Standard Arabic into Simplified Chinese, and Chinese into Arabic, with one multilingual model. We compare a direct route with a route through English, and we judge the outputs with automatic metrics, an LLM judge and bilingual human reviewers.
+
+> **Status:** work in progress. Results tables are written by scripts into `results/` and copied here only at the end. Every number in this README must come from committed code.
+
+## Who needs this translation
+
+Arab traders buying in Yiwu and Guangzhou, Chinese companies working in the Gulf, and Arabic viewers of Chinese dramas. Most Arabic–Chinese translation today goes through English first. We test whether that pivot loses information that a direct translation keeps, such as Arabic dual and gendered addressees, and names that get respelled through English.
+
+## Team
+
+| Member | Role | GitHub |
+| --- | --- | --- |
+| Rafik | Model lead: NLLB direct and pivot runs, LoRA adapter | (added in `contributions/`) |
+| Amro | Data and metrics: test set, training data cleaning, BLEU / chrF++ / COMET | (added in `contributions/`) |
+| Mohamed | Judging: LLM judge, Jev, council of judges, Cohen's kappa | (added in `contributions/`) |
+| Abudallah | Bonus experiments: names, facts as a graph, subtitles, cross-group test | (added in `contributions/`) |
+| Aziz | Presenter and integrator: README, reviewers, slides, submission | (added in `contributions/`) |
+
+Each member's contribution is described in their own file in `contributions/`.
+
+## Setup
+
+Python 3.12 for both environments. NumPy 2.5 needs at least 3.12, and the COMET environment is also checked on 3.12.
+
+```bash
+pip install -r requirements.txt
+huggingface-cli login     # needed for FLORES+, which is gated
+```
+
+COMET needs older versions of `transformers` and `numpy`, so it runs in its own environment:
+
+```bash
+python -m venv .venv-comet
+.venv-comet/bin/pip install -r requirements-comet.txt
+```
+
+Seed: **42** everywhere (Python, NumPy, PyTorch, data sampling, A/B assignment).
+
+## Baseline setup
+
+| Part | Setting |
+| --- | --- |
+| Model | `facebook/nllb-200-distilled-600M` (revision hash recorded in each output file) |
+| Language codes | `arb_Arab`, `zho_Hans`, `eng_Latn` for the pivot. FLORES+ calls Mandarin `cmn_Hans`; we map it to NLLB's `zho_Hans` |
+| Direct route | `arb_Arab → zho_Hans` and `zho_Hans → arb_Arab`, one call each |
+| Pivot route | `arb_Arab → eng_Latn → zho_Hans` and `zho_Hans → eng_Latn → arb_Arab`; the English string is saved |
+| Decoding | Beam search, 4 beams, `do_sample=False`, same for every route |
+| Test set | FLORES+ `devtest`, 1,012 aligned sentences, frozen before any output was produced |
+| Floor metric | Corpus BLEU (sacreBLEU) |
+| Judge | LLM judge in three rounds: blind, swapped, with reference |
+| Calibration | Bilingual reviewers on a held-out subset; Cohen's kappa per direction |
+
+## Data
+
+### Test set: FLORES+ (not stored in this repository)
+
+[FLORES+](https://huggingface.co/datasets/openlanguagedata/flores_plus) is gated. Its terms forbid re-hosting it where web crawlers can reach it, and this repository is public. We therefore commit only:
+
+- `data/test/frozen_ids.txt`: the 1,012 frozen sentence IDs
+- `data/test/manifest.json`: the dataset revision and SHA-256 hashes of the IDs and of each side's text
+
+`python src/load_test.py verify` downloads the text (after you accept the dataset terms) and checks it against the hashes. The download is cached in `data/test/flores_cache/`, which is git-ignored.
+
+### Training data: OPUS Arabic–Chinese (stored in this repository)
+
+Raw data from [OPUS](https://opus.nlpl.eu): News-Commentary, TED2020 and OpenSubtitles (Arabic–Chinese). OpenSubtitles data comes from [opensubtitles.org](http://www.opensubtitles.org/). Raw files are in `data/raw/`, cleaned files in `data/clean/`, and every removed pair with its reason in `data/cleaning_log.csv`.
+
+We do not use the UN Parallel Corpus because another group trains on it.
+
+## Metrics and why they fit
+
+- **Corpus BLEU** is the course floor. It is weak for our pair. Arabic is morphologically rich, so one word can carry a pronoun, a preposition and number, and a correct variant gets no credit. Chinese has no spaces, so BLEU needs a Chinese tokenizer (sacreBLEU `zh`); for Arabic output we use `13a`.
+- **chrF++** scores character n-grams plus word n-grams. It gives partial credit for Arabic inflections and does not depend on Chinese word segmentation.
+- **COMET** (`Unbabel/wmt22-comet-da`) compares meaning with a neural model, so a correct paraphrase is not punished.
+- **LLM judge with human calibration** checks what the metrics cannot: who did what to whom, names, numbers and negation.
+
+## Repository layout
+
+| Path | What it holds |
+| --- | --- |
+| `README.md` | This file |
+| `LICENSE` | MIT license for our code. Datasets keep their own licenses |
+| `requirements.txt` | Pinned packages for everything except COMET |
+| `requirements-comet.txt` | Pinned packages for the separate COMET environment |
+| `.gitignore` | Keeps caches, the FLORES+ download and Python bytecode out of git |
+| `contributions/` | One file per member: `<NAME>_<STUDENT_ID>_<GITHUB_USERNAME>.md` |
+| `data/raw/` | Training data as downloaded from OPUS |
+| `data/clean/` | Training data after cleaning |
+| `data/test/` | Frozen FLORES+ test IDs and manifest (text not stored, see above) |
+| `src/` | Code: test-set loader, translation, cleaning, metrics, adapter training |
+| `judge/` | Judge prompts, the sealed A/B mapping, judgments for all rounds, calibration labels |
+| `bonus/names/` | Hard-language set: names that are also ordinary words |
+| `bonus/facts_graph/` | Facts translated through an entity–relation graph |
+| `bonus/subtitles/` | Subtitle scenes with a dramatic reveal |
+| `bonus/cross_group/` | Test written for another group, and their test run on our pair |
+| `outputs/` | Every model output as JSONL, with settings, seed and date |
+| `results/` | Tables produced by scripts only. Never edited by hand |
+| `notebooks/` | Notebooks that run without manual file uploads |
+| `tests/` | Tests for the data pipeline and the evaluation |
+| `docs/problems_log.md` | Problems we hit and how we solved them |
+
+Empty folders hold a `.gitkeep` file so git keeps them. It is deleted once the folder has real files.
+
+## Reproduce
+
+```bash
+python src/load_test.py verify      # check the frozen test set
+pytest                              # run the tests
+```
+
+Further steps are added as each script is committed.
+
+## Results
+
+Filled in from `results/` at the end of the project.
+
+## License
+
+Our code is under the MIT license (see `LICENSE`). FLORES+ is CC BY-SA 4.0. OPUS corpora keep their original licenses.
