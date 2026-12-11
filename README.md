@@ -14,8 +14,8 @@ Arab traders buying in Yiwu and Guangzhou, Chinese companies working in the Gulf
 | --- | --- | --- |
 | Rafik | Model lead: NLLB direct and pivot runs, LoRA adapter | (added in `contributions/`) |
 | Amro | Data and metrics: test set, training data cleaning, BLEU / chrF++ / COMET | (added in `contributions/`) |
-| Mohamed | Judging: LLM judge, Jev, council of judges, Cohen's kappa | (added in `contributions/`) |
-| Abudallah | Bonus experiments: names, facts as a graph, subtitles, cross-group test | (added in `contributions/`) |
+| Mohamed | Bonus experiments: names, facts as a graph, subtitles, cross-group test | (added in `contributions/`) |
+| Abudallah | Judging: LLM judge, Jev, council of judges, Cohen's kappa | (added in `contributions/`) |
 | Aziz | Presenter and integrator: README, reviewers, slides, submission | (added in `contributions/`) |
 
 Each member's contribution is described in their own file in `contributions/`.
