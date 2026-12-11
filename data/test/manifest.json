@@ -1,0 +1,13 @@
+{
+  "dataset": "openlanguagedata/flores_plus",
+  "revision": "286d1e920e5ad8cf3a5bbbb5baac111d13d082de",
+  "split": "devtest",
+  "configs": {
+    "arb_Arab": "arb_Arab",
+    "zho_Hans": "cmn_Hans"
+  },
+  "n_items": 1012,
+  "ids_sha256": "6ede030ccbbb0fe258770a5ea3b3c13206df6b462e336751f53c62e84c0cf8a5",
+  "arb_Arab_text_sha256": "85ac14dee3955bd5759ea90973e7d5f29da29db6172a58416f8060ba7934f010",
+  "zho_Hans_text_sha256": "df3a41bd8275dd1b59a479340ea64f5eb535a6136aa15ef4d8511a4bdf4bc16f"
+}
