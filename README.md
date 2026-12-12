@@ -121,6 +121,7 @@ python src/load_test.py verify      # check the frozen test set (also caches it 
 python src/run_routes.py            # NLLB direct and pivot, both directions -> outputs/ (GPU; or notebooks/nllb_baselines_colab.ipynb)
 python src/train_adapter.py         # LoRA adapter on data/clean/ -> adapter/ (GPU; or notebooks/adapter_colab.ipynb)
 python src/run_routes.py --routes adapter   # adapter outputs -> outputs/<ar-zh|zh-ar>_adapter.jsonl
+python src/trace_pivot.py           # flag pivot failures and count failure types per route -> results/pivot_trace*.csv (no GPU)
 python src/prepare_raw.py           # data/opus_download/ -> data/raw/  (needs the OPUS downloads)
 python src/clean.py                 # data/raw/ -> data/clean/ and data/cleaning_log.csv.gz
 python src/metrics.py               # outputs/ -> results/metrics.csv, results/significance.csv
