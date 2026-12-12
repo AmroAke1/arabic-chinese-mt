@@ -19,3 +19,8 @@ hf_cache/
 
 # Secrets
 .env
+
+# LoRA training checkpoints and smoke-test outputs (the final adapter in adapter/ is committed)
+adapter_runs/
+adapter_smoke/
+outputs/smoke/

@@ -1,12 +1,13 @@
-"""Run the NLLB baselines on the frozen FLORES+ test set: both directions, direct and pivot.
+"""Run the NLLB baselines on the frozen FLORES+ test set: both directions, direct and pivot (and adapter).
 
-Writes outputs/<ar-zh|zh-ar>_<direct|pivot>.jsonl, one line per test item:
+Writes outputs/<ar-zh|zh-ar>_<direct|pivot|adapter>.jsonl, one line per test item:
     {"id", "output", "english_pivot" (pivot files only), plus the settings, revision and date}
 This is the format src/metrics.py and src/comet_score.py read.
 
 Usage:
     python src/run_routes.py                       # all 4 files
     python src/run_routes.py --limit 20 --out-dir outputs/smoke   # quick check, not for results
+    python src/run_routes.py --routes adapter      # the LoRA adapter (direct route), after src/train_adapter.py
 """
 
 from __future__ import annotations
@@ -79,6 +80,10 @@ def main() -> None:
                     "transformers": transformers.__version__, "hardware": hardware, "date": date}
             if route == "direct":
                 outputs, hit = translate_batch(texts, src, tgt, batch_size=args.batch_size)
+                records = build_records(ids, outputs, meta)
+            elif route == "adapter":
+                outputs, hit = translate_batch(texts, src, tgt, adapter=True, batch_size=args.batch_size)
+                meta["lora_rank"] = json.loads((ROOT / "adapter" / "adapter_config.json").read_text())["r"]
                 records = build_records(ids, outputs, meta)
             elif route == "pivot":
                 english, outputs, hit = pivot_batch(texts, src, tgt, batch_size=args.batch_size)

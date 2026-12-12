@@ -119,6 +119,8 @@ Empty folders hold a `.gitkeep` file so git keeps them. It is deleted once the f
 ```bash
 python src/load_test.py verify      # check the frozen test set (also caches it for clean.py)
 python src/run_routes.py            # NLLB direct and pivot, both directions -> outputs/ (GPU; or notebooks/nllb_baselines_colab.ipynb)
+python src/train_adapter.py         # LoRA adapter on data/clean/ -> adapter/ (GPU; or notebooks/adapter_colab.ipynb)
+python src/run_routes.py --routes adapter   # adapter outputs -> outputs/<ar-zh|zh-ar>_adapter.jsonl
 python src/prepare_raw.py           # data/opus_download/ -> data/raw/  (needs the OPUS downloads)
 python src/clean.py                 # data/raw/ -> data/clean/ and data/cleaning_log.csv.gz
 python src/metrics.py               # outputs/ -> results/metrics.csv, results/significance.csv
