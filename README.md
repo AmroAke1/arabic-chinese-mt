@@ -112,6 +112,7 @@ We do not use the UN Parallel Corpus because another group trains on it.
 | `notebooks/` | Notebooks that run without manual file uploads |
 | `tests/` | Tests for the data pipeline and the evaluation |
 | `docs/problems_log.md` | Problems we hit and how we solved them |
+| `docs/pivot_failures.md` | Ten pivot failures traced through the saved English, and the cut-at-comma counts per route |
 
 Empty folders hold a `.gitkeep` file so git keeps them. It is deleted once the folder has real files.
 
