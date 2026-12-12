@@ -8,7 +8,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
-from metrics import align, find_outputs, paired_bootstrap, read_outputs, score  # noqa: E402
+from metrics import align, find_outputs, normalize, paired_bootstrap, read_outputs, score  # noqa: E402
 
 REFS_ZH = ["今天火车晚点了", "学生去了图书馆", "城市的天气很好"]
 
@@ -54,3 +54,23 @@ def test_find_and_read_outputs(tmp_path):
     found = find_outputs(tmp_path)
     assert list(found) == [("ar-zh", "direct")]
     assert read_outputs(good) == {"0": "你好"}
+
+
+def test_normalize_chinese_punctuation_and_spaces():
+    adapter_style = "他补充说, 现在我们有一只老鼠。 但是 现在没有了。"
+    base_style = "他补充说,现在我们有一只老鼠.但是现在没有了."
+    assert normalize(adapter_style, "zh") == normalize(base_style, "zh")
+    assert normalize("全角，标点！", "zh") == "全角,标点!"
+    assert normalize("新斯科舍 (Nova Scotia) 大学", "zh") == "新斯科舍(Nova Scotia)大学"
+
+
+def test_normalize_arabic_punctuation():
+    assert normalize("مرحبا، كيف حالك؟", "ar") == "مرحبا, كيف حالك?"
+
+
+def test_punctuation_only_difference_vanishes_after_normalizing():
+    refs = ["今天火车晚点了。", "学生去了图书馆。"]
+    hyps = ["今天火车晚点了.", "学生去了图书馆."]
+    s = score(hyps, refs, "zh")
+    assert s["bleu"] < 100
+    assert s["bleu_norm"] == pytest.approx(100.0) and s["chrf++_norm"] == pytest.approx(100.0)

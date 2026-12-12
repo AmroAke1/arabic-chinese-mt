@@ -7,12 +7,19 @@ and each line holds at least {"id": <FLORES+ id>, "output": "<translation>"}.
 References come from the frozen FLORES+ test set (src/load_test.py).
 
 Writes:
-- results/metrics.csv       one row per output file: BLEU, chrF++, item count
+- results/metrics.csv       one row per output file: BLEU, chrF++, item count, each scored
+                            twice: raw, and punctuation-normalized (bleu_norm, chrf++_norm)
 - results/significance.csv  paired bootstrap, direct vs pivot (and adapter vs
                             direct), per direction
 
 BLEU tokenizer: "zh" for Chinese output (Chinese has no spaces), "13a" for
 Arabic output. chrF++ = chrF with word bigrams (word_order=2).
+
+Why two scores: the LoRA adapter learned Chinese punctuation (。) and spaces after commas from
+the training data, while base NLLB writes ASCII "." and never 。. FLORES+ uses Chinese
+punctuation, so raw BLEU/chrF++ can reward the adapter for punctuation alone. The normalized
+score applies normalize() to hypotheses AND references: full-width and ASCII punctuation are
+unified, and spaces next to Chinese characters are removed. Report both.
 
 Usage:
     python src/metrics.py
@@ -39,6 +46,31 @@ FILE_RE = re.compile(r"^(ar-zh|zh-ar)_(direct|pivot|adapter)\.jsonl$")
 REF_FIELD = {"zh": "zho_Hans", "ar": "arb_Arab"}
 BLEU_TOKENIZER = {"zh": "zh", "ar": "13a"}
 COMPARISONS = [("direct", "pivot"), ("adapter", "direct")]
+
+CJK = r"\u3400-\u4dbf\u4e00-\u9fff\u3000-\u303f\uff00-\uffef"
+# NFKC already maps full-width ，！？：；（） to ASCII; these marks it leaves alone
+ZH_PUNCT = str.maketrans({"。": ".", "、": ",", "“": '"', "”": '"', "‘": "'", "’": "'",
+                          "「": '"', "」": '"', "『": '"', "』": '"', "《": '"', "》": '"'})
+AR_PUNCT = str.maketrans({"،": ",", "؛": ";", "؟": "?"})
+SPACE_NEXT_TO_CJK = re.compile(rf"(?<=[{CJK}])\s+|\s+(?=[{CJK}])")
+
+
+def normalize(text: str, target: str) -> str:
+    """Punctuation-neutral form of a sentence, used for the *_norm scores.
+
+    zh: NFKC (full-width -> ASCII), 。、“” etc. -> ASCII, spaces before/after any Chinese
+        character or Chinese punctuation removed (Latin words keep their spaces).
+    ar: NFKC, Arabic comma/semicolon/question mark -> ASCII.
+    Both: runs of whitespace collapsed.
+    """
+    import unicodedata
+
+    t = unicodedata.normalize("NFKC", text)
+    if target == "zh":
+        t = SPACE_NEXT_TO_CJK.sub("", t.translate(ZH_PUNCT))
+    else:
+        t = t.translate(AR_PUNCT)
+    return re.sub(r"\s+", " ", t).strip()
 
 
 def find_outputs(folder: Path = OUTPUTS) -> dict[tuple[str, str], Path]:
@@ -78,20 +110,29 @@ def scorers(target: str) -> tuple[BLEU, CHRF]:
 
 def score(hyps: list[str], refs: list[str], target: str) -> dict[str, float]:
     bleu, chrf = scorers(target)
+    nh = [normalize(h, target) for h in hyps]
+    nr = [normalize(x, target) for x in refs]
     return {
         "bleu": bleu.corpus_score(hyps, [refs]).score,
         "chrf++": chrf.corpus_score(hyps, [refs]).score,
+        "bleu_norm": bleu.corpus_score(nh, [nr]).score,
+        "chrf++_norm": chrf.corpus_score(nh, [nr]).score,
         "bleu_signature": str(bleu.get_signature()),
         "chrf_signature": str(chrf.get_signature()),
     }
 
 
 def paired_bootstrap(hyps_a: list[str], hyps_b: list[str], refs: list[str], target: str,
-                     n: int, seed: int = SEED) -> dict[str, float]:
+                     n: int, seed: int = SEED, normalized: bool = False) -> dict[str, float]:
     """Resample sentence indices with replacement; count how often A beats B.
 
     Both systems are scored on the same resampled items every time.
+    normalized=True scores the punctuation-normalized texts instead.
     """
+    if normalized:
+        hyps_a = [normalize(h, target) for h in hyps_a]
+        hyps_b = [normalize(h, target) for h in hyps_b]
+        refs = [normalize(x, target) for x in refs]
     bleu, chrf = scorers(target)
     rng = random.Random(seed)
     size = len(refs)
@@ -136,8 +177,10 @@ def main() -> None:
         s = score(hyps, refs, target)
         rows.append({"direction": direction, "system": system, "n_items": len(ids),
                      "bleu": round(s["bleu"], 2), "chrf++": round(s["chrf++"], 2),
+                     "bleu_norm": round(s["bleu_norm"], 2), "chrf++_norm": round(s["chrf++_norm"], 2),
                      "bleu_signature": s["bleu_signature"], "chrf_signature": s["chrf_signature"]})
-        print(f"{direction} {system:8s} BLEU {s['bleu']:6.2f}  chrF++ {s['chrf++']:6.2f}")
+        print(f"{direction} {system:8s} BLEU {s['bleu']:6.2f}  chrF++ {s['chrf++']:6.2f}   "
+              f"normalized: BLEU {s['bleu_norm']:6.2f}  chrF++ {s['chrf++_norm']:6.2f}")
 
     with open(RESULTS / "metrics.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
@@ -151,11 +194,13 @@ def main() -> None:
                 if (direction, a) in aligned and (direction, b) in aligned:
                     hyps_a, refs, target = aligned[(direction, a)]
                     hyps_b = aligned[(direction, b)][0]
-                    p = paired_bootstrap(hyps_a, hyps_b, refs, target, args.bootstrap)
-                    sig_rows.append({"direction": direction, "system_a": a, "system_b": b,
-                                     "samples": args.bootstrap, "seed": SEED, **p})
-                    print(f"{direction} {a} beats {b}: BLEU {p['p_a_better_bleu']:.3f} "
-                          f"chrF++ {p['p_a_better_chrf++']:.3f} of resamples")
+                    for norm in (False, True):
+                        p = paired_bootstrap(hyps_a, hyps_b, refs, target, args.bootstrap, normalized=norm)
+                        sig_rows.append({"direction": direction, "system_a": a, "system_b": b,
+                                         "scoring": "normalized" if norm else "raw",
+                                         "samples": args.bootstrap, "seed": SEED, **p})
+                        print(f"{direction} {a} beats {b} ({'normalized' if norm else 'raw'}): "
+                              f"BLEU {p['p_a_better_bleu']:.3f} chrF++ {p['p_a_better_chrf++']:.3f} of resamples")
     if sig_rows:
         with open(RESULTS / "significance.csv", "w", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=list(sig_rows[0]))
