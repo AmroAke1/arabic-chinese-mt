@@ -12,7 +12,7 @@ Arab traders buying in Yiwu and Guangzhou, Chinese companies working in the Gulf
 
 | Member | Role | GitHub |
 | --- | --- | --- |
-| Rafik | Model lead: NLLB direct and pivot runs, LoRA adapter | (added in `contributions/`) |
+| Rafik | Model lead: NLLB direct and pivot runs, LoRA adapter | [r4fo](https://github.com/r4fo) |
 | Amro | Data and metrics: test set, training data cleaning, BLEU / chrF++ / COMET | (added in `contributions/`) |
 | Mohamed | Bonus experiments: names, facts as a graph, subtitles, cross-group test | (added in `contributions/`) |
 | Abudallah | Judging: LLM judge, Jev, council of judges, Cohen's kappa | (added in `contributions/`) |
@@ -51,6 +51,38 @@ Seed: **42** everywhere (Python, NumPy, PyTorch, data sampling, A/B assignment).
 | Floor metric | Corpus BLEU (sacreBLEU) |
 | Judge | LLM judge in three rounds: blind, swapped, with reference |
 | Calibration | Bilingual reviewers on a held-out subset; Cohen's kappa per direction |
+
+## Models and runs
+
+All routes run through one function, `translate()` in `src/translate.py`, so the route is the only thing that changes.
+
+| | Setting |
+| --- | --- |
+| Checkpoint | `facebook/nllb-200-distilled-600M`, revision `f8d333a098d19b4fd9a8b18f94170487ad3f821d` |
+| Target language | forced as the first generated token (`forced_bos_token_id`) |
+| Decoding | beam search, 4 beams, `do_sample=False`, `max_new_tokens=256`, seed 42, batches of 16 sorted by length |
+| Runs | `src/run_routes.py` on a Tesla T4 (Colab), 12 December 2026, transformers 5.27.0; every output line repeats these settings |
+| Colab | `notebooks/nllb_baselines_colab.ipynb` and `notebooks/adapter_colab.ipynb` clone this repository themselves; nothing is uploaded by hand |
+
+### LoRA adapter (bonus: our own tagged model)
+
+`src/train_adapter.py` trains a LoRA adapter on the frozen NLLB checkpoint. Every training pair is used in both directions with NLLB's language tags (`arb_Arab`, `zho_Hans`), so one adapter serves ar→zh and zh→ar. The FLORES+ test set is never read during training.
+
+| | Setting |
+| --- | --- |
+| Adapter | rank 16, alpha 32, dropout 0.05, on `q_proj`, `k_proj`, `v_proj`, `out_proj`: 4,718,592 trainable parameters (the base stays frozen); 18.9 MB in `adapter/` |
+| Data | 50,000 pairs from `data/clean/train.tsv.gz` × 2 directions = 100,000 examples, at most 128 tokens per side; dev: 1,000 pairs × 2 |
+| Training | 1 epoch (3,125 steps), learning rate 2e-4, 200 warm-up steps, batch 16 × 2, fp16, seed 42, Tesla T4 |
+| Early stopping | dev loss every 500 steps, patience 3; it never triggered: dev loss fell at every check, from 2.317 (step 500) to 2.261 (step 3,125, the kept checkpoint), with gains under 0.002 at the end |
+| Log | `adapter/train_log.json`: every setting and the dev loss by step |
+
+Decoding with the adapter is the direct route with the same settings (`python src/run_routes.py --routes adapter`).
+
+### What we found in the outputs
+
+- **Chinese output stops at a comma.** Base NLLB ends 158 direct and 227 pivot ar→zh outputs (out of 1,012) with a comma: the decoder stops mid-sentence, a known weakness of this checkpoint for Chinese. The pivot is hit harder because its English → Chinese step is a second chance to stop. The adapter ends none of its outputs with a comma. See `docs/pivot_failures.md`.
+- **The adapter changed the punctuation style.** It writes the Chinese full stop 。, which base NLLB never does, and spaces after commas, both learned from the training data. FLORES+ uses Chinese punctuation, so we score both raw and punctuation-normalized text (see Metrics).
+- **Pivot failures traced through the English:** `src/trace_pivot.py` flags cut-off outputs, names left in Latin letters, lost numbers, loops and dropped content, and says whether step 1 or step 2 broke (`results/pivot_trace.csv`, `results/pivot_trace_summary.csv`). Ten checked cases are in `docs/pivot_failures.md`.
 
 ## Data
 
@@ -107,6 +139,7 @@ We do not use the UN Parallel Corpus because another group trains on it.
 | `bonus/facts_graph/` | Facts translated through an entity–relation graph |
 | `bonus/subtitles/` | Subtitle scenes with a dramatic reveal |
 | `bonus/cross_group/` | Test written for another group, and their test run on our pair |
+| `adapter/` | The trained LoRA adapter (`adapter_model.safetensors`, `adapter_config.json`) and `train_log.json` |
 | `outputs/` | Every model output as JSONL, named `<ar-zh or zh-ar>_<direct, pivot or adapter>.jsonl`, one line per test item with at least `id` and `output` (pivot files also keep `english_pivot`), plus settings, seed and date |
 | `results/` | Tables produced by scripts only. Never edited by hand |
 | `notebooks/` | Notebooks that run without manual file uploads |
