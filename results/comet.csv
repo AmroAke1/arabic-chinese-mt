@@ -1,0 +1,7 @@
+direction,system,n_items,comet,model
+ar-zh,adapter,1012,0.7784,Unbabel/wmt22-comet-da
+ar-zh,direct,1012,0.7669,Unbabel/wmt22-comet-da
+ar-zh,pivot,1012,0.764,Unbabel/wmt22-comet-da
+zh-ar,adapter,1012,0.7974,Unbabel/wmt22-comet-da
+zh-ar,direct,1012,0.7875,Unbabel/wmt22-comet-da
+zh-ar,pivot,1012,0.8058,Unbabel/wmt22-comet-da
