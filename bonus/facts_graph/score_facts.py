@@ -14,8 +14,8 @@ Direction heuristic (Chinese output only):
   - ordinary cue (击败, 位于, 发明 ...): head should come before tail, unless 被 (passive) is used
   - possessive cue, marked "~" in the data (~儿子, ~首都, ~老师 ...): the TAIL must be the possessor,
     i.e. the entity right before "(的/之/其)cue". "哈伦的儿子马蒙" ok, "马蒙的儿子哈伦" suspect.
-Automatic checks are only a filter. Final "flipped" counts come from the human_verdict
-column in results/bonus/facts_review.csv (fill it with ok / flipped / missing).
+Automatic checks are only a filter. Final counts come from the hand-review labels in
+bonus/facts_graph/verdicts.csv (ok / flipped / missing), merged in by bonus/run_all.py.
 """
 import json
 import re
@@ -48,12 +48,12 @@ def _spans(text, aliases, lang):
 
 
 def _possessor(t, cue_start, hs, ts):
-    """Which entity ends right before the possessive cue (gap may be 的/之/其/是)?"""
+    """Which entity ends right before the possessive cue (gap may be 的/之/其)?"""
     best = None
     for who, spans in (("head", hs), ("tail", ts)):
         for s, e in spans:
             gap = t[e:cue_start]
-            if e <= cue_start and len(gap) <= 3 and re.fullmatch(r"[的之其是]*", gap):
+            if e <= cue_start and len(gap) <= 3 and re.fullmatch(r"[的之其]*", gap):
                 if best is None or e > best[1]:
                     best = (who, e)
     return best[0] if best else None

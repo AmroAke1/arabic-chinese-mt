@@ -27,6 +27,14 @@ import names_numbers_test as nnt  # noqa: E402
 RES = HERE.parent / "results" / "bonus"   # tables written by scripts only
 
 
+def load_verdicts(path, keys):
+    """Hand-review labels live in bonus/ (results/ is script-only); keyed by the given columns."""
+    if not path.exists():
+        return {}
+    with open(path, encoding="utf-8") as f:
+        return {tuple(r[k] for k in keys): r for r in csv.DictReader(f)}
+
+
 def write(rows, name):
     if not rows:
         return
@@ -39,6 +47,7 @@ def write(rows, name):
 
 def run_names():
     rows = []
+    hv = load_verdicts(HERE / "names" / "verdicts.csv", ("id", "route"))
     for fname, src, tgt, col, scorer in score_names.SETS:
         for r in score_names.load(fname):
             for route in ROUTES:
@@ -47,28 +56,27 @@ def run_names():
                 rows.append({"id": r["id"], "direction": f"{src}->{tgt}", "route": route,
                              "name": r.get("name_zh") or r.get("name_ar"), "literal": r["literal_meaning"],
                              "src": r[col], "gloss_en": r["gloss_en"], "output": out,
-                             "status": status, "trap_hit": trap or ""})
+                             "status": status, "trap_hit": trap or "",
+                             "human_verdict": hv.get((r["id"], route), {}).get("verdict", ""),
+                             "note": hv.get((r["id"], route), {}).get("note", "")})
     write(rows, "names.csv")
     return rows
 
 
 def run_facts():
     rows, review = [], []
-    old = {}
-    rp = RES / "facts_review.csv"
-    if rp.exists():  # keep any human verdicts already filled in
-        for r in csv.DictReader(open(rp, encoding="utf-8")):
-            old[(r["fact"], r["route"], r["direction"], r["relation"])] = r.get("human_verdict", "")
+    hv = load_verdicts(HERE / "facts_graph" / "verdicts.csv", ("fact", "route", "relation"))
     for fact in score_facts.load():
         for route in ROUTES:
             zh = translate(fact["ar"], "ar", "zh", route)
             back = translate(zh, "zh", "ar", route)
             for direction, out, lang in (("ar->zh", zh, "zh"), ("ar->zh->ar", back, "ar")):
                 for c in score_facts.check(fact, out, lang):
-                    key = (c["fact"], route, direction, c["relation"])
+                    v = hv.get((c["fact"], route, c["relation"]), {}) if direction == "ar->zh" else {}
                     r = {"fact": c["fact"], "route": route, "direction": direction, "relation": c["relation"],
                          "src_ar": fact["ar"], "gloss_en": fact["gloss_en"], "output": out,
-                         "auto_status": c["auto_status"], "human_verdict": old.get(key, "")}
+                         "auto_status": c["auto_status"], "human_verdict": v.get("verdict", ""),
+                         "note": v.get("note", "")}
                     rows.append(r)
                     review.append(r)
     write(review, "facts_review.csv")
@@ -116,23 +124,30 @@ def main():
     if "names" in todo:
         r = run_names()
         md += ["## 1. Names that are also words (50 per direction)\n",
-               "`literal` = name translated as the word (the error). `both` = name + its meaning.\n",
+               "Hand-reviewed (`bonus/names/verdicts.csv`). `literal` = translated as the ordinary word; "
+               "`english` = meaning put into English, then spelled out (e.g. 白云 → 'White Cloud', شريف → 警长 sheriff); "
+               "`latin` = name kept in Latin letters; `garbled` = wrong or mangled spelling; `dropped` = name left out.\n",
+               table(r, "human_verdict", ["ok", "latin", "literal", "english", "garbled", "dropped"]), "",
+               "Automatic first pass (spelling lists only, for reference):\n",
                table(r, "status", ["ok", "literal", "both", "missing"]), ""]
     if "facts" in todo:
         r = run_facts()
         has_h = any(x["human_verdict"] for x in r)
-        md += ["## 2. Fact graphs (25 sentences, 39 relations)\n",
-               "Auto check (filter only):\n", table(r, "auto_status", ["ok", "suspect", "no_cue", "missing"]), ""]
+        md += ["## 2. Fact graphs (25 sentences, 39 relations)\n"]
         if has_h:
-            md += ["Hand-checked verdicts:\n", table([x for x in r if x["human_verdict"]], "human_verdict",
-                                                     ["ok", "flipped", "missing"]), ""]
-        else:
-            md += ["_Fill `human_verdict` (ok / flipped / missing) in results/bonus/facts_review.csv for every row "
-                   "not auto-`ok`, then re-run with `--only facts`._\n"]
+            md += ["Hand-reviewed, ar→zh (`bonus/facts_graph/verdicts.csv`). `missing` = an entity was dropped, "
+                   "mistranslated as a common word or respelled beyond recognition, so the relation is gone:\n",
+                   table([x for x in r if x["human_verdict"]], "human_verdict", ["ok", "flipped", "missing"]), ""]
+        md += ["Automatic check (filter only; the round trip ar→zh→ar is automatic only):\n",
+               table(r, "auto_status", ["ok", "suspect", "no_cue", "missing"]), ""]
     if "subtitles" in todo:
         r = run_subtitles()
         md += ["## 3. Subtitle reveals\n"]
-        md += [table(r, "status", ["kept", "leaked", "moved", "lost"]), ""] if r else \
+        md += [table(r, "status", ["kept", "leaked", "moved", "lost"]), "",
+               "Each scene is sent as one 8-line block. NLLB translates sentence by sentence: "
+               f"{sum(x['out_lines'] == 1 for x in r)}/{len(r)} outputs came back as a single line, "
+               f"and {sum(x['repeat_loop'] for x in r)}/{len(r)} got stuck repeating a phrase. "
+               "`lost` therefore mostly means the model stopped before the last line, so the reveal never appeared.", ""] if r else \
               ["_No scenes yet: run subtitles/mine_scenes.py and fill subtitles/scenes.jsonl._\n"]
     if "nn" in todo:
         r = run_nn(HERE / "cross_group" / "arzh_20.tsv", "names_numbers.csv")

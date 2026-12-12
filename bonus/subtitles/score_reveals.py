@@ -60,4 +60,10 @@ def check(scene, output, tgt):
     else:
         status = "moved"
     return {"status": status, "src_lines": src_n, "out_lines": len(out_lines),
-            "line_mismatch": src_n != len(out_lines)}
+            "line_mismatch": src_n != len(out_lines), "repeat_loop": repeat_loop(output)}
+
+
+def repeat_loop(text, min_len=4, times=4):
+    """True if some chunk of >= min_len characters repeats >= times in a row (decoder stuck in a loop)."""
+    t = re.sub(r"\s+", "", text)
+    return re.search(r"(.{%d,}?)\1{%d,}" % (min_len, times - 1), t) is not None
