@@ -1,0 +1,64 @@
+{
+  "base_model": "facebook/nllb-200-distilled-600M",
+  "base_revision": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+  "date": "2026-12-12",
+  "hardware": "Tesla T4",
+  "settings": {
+    "epochs": 1,
+    "max_steps": -1,
+    "lr": 0.0002,
+    "batch_size": 16,
+    "grad_accum": 2,
+    "max_len": 128,
+    "rank": 16,
+    "alpha": 32,
+    "dropout": 0.05,
+    "eval_steps": 500,
+    "patience": 3,
+    "limit": 0,
+    "out_dir": "/content/arabic-chinese-mt/adapter",
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "out_proj"
+    ],
+    "seed": 42
+  },
+  "trainable_parameters": 4718592,
+  "train_examples": 100000,
+  "dev_examples": 2000,
+  "best_checkpoint": "/content/arabic-chinese-mt/adapter_runs/checkpoint-3125",
+  "best_dev_loss": 2.260571241378784,
+  "steps_run": 3125,
+  "dev_loss_by_step": [
+    {
+      "step": 500,
+      "eval_loss": 2.3173
+    },
+    {
+      "step": 1000,
+      "eval_loss": 2.2905
+    },
+    {
+      "step": 1500,
+      "eval_loss": 2.2749
+    },
+    {
+      "step": 2000,
+      "eval_loss": 2.271
+    },
+    {
+      "step": 2500,
+      "eval_loss": 2.2629
+    },
+    {
+      "step": 3000,
+      "eval_loss": 2.2609
+    },
+    {
+      "step": 3125,
+      "eval_loss": 2.2606
+    }
+  ]
+}
