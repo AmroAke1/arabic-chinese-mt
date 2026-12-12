@@ -24,3 +24,5 @@ hf_cache/
 adapter_runs/
 adapter_smoke/
 outputs/smoke/
+
+judge/mapping_secret.json
