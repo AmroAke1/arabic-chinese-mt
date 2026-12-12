@@ -1,0 +1,201 @@
+id,direction,route,name,literal,src,gloss_en,output,status,trap_hit
+zh01,zh->ar,direct,王国,kingdom,我的同事王国昨天给我打了电话。,My colleague Wang Guo called me yesterday.,لقد اتصل بي زميلي في المملكة البارحة.,literal,مملكه
+zh01,zh->ar,pivot,王国,kingdom,我的同事王国昨天给我打了电话。,My colleague Wang Guo called me yesterday.,لقد اتصل بي زميلي (كينغم) بالأمس,missing,
+zh02,zh->ar,direct,高明,brilliant / clever,我的邻居高明下个月要搬家。,My neighbour Gao Ming is moving house next month.,جيراني، غامن، سينتقل في الشهر المقبل.,missing,
+zh02,zh->ar,pivot,高明,brilliant / clever,我的邻居高明下个月要搬家。,My neighbour Gao Ming is moving house next month.,جيراني (جنجيس خان) سينتقل الشهر المقبل,missing,
+zh03,zh->ar,direct,黄金,gold,老师让黄金同学回答问题。,The teacher asked Huang Jin (a student) to answer the question.,أعلن المعلم أن زملائه الذهبيين يجيبون على الأسئلة.,missing,
+zh03,zh->ar,pivot,黄金,gold,老师让黄金同学回答问题。,The teacher asked Huang Jin (a student) to answer the question.,طلب المعلم من زملائه في الصف الإجابة على الأسئلة.,missing,
+zh04,zh->ar,direct,马上,immediately,我把钥匙借给了朋友马上。,I lent my keys to my friend Ma Shang.,أعطيت المفاتيح لأصدقائي على الفور.,literal,علي الفور
+zh04,zh->ar,pivot,马上,immediately,我把钥匙借给了朋友马上。,I lent my keys to my friend Ma Shang.,لقد استعرت المفتاح إلى صديق على الفور,literal,علي الفور
+zh05,zh->ar,direct,白云,white cloud,经理白云今天没来开会。,Manager Bai Yun didn't come to the meeting today.,"لم يأت المدير ""بي كلون"" إلى الاجتماع اليوم.",missing,
+zh05,zh->ar,pivot,白云,white cloud,经理白云今天没来开会。,Manager Bai Yun didn't come to the meeting today.,المدير (وايت كلاود) لم يحضر الاجتماع اليوم,missing,
+zh06,zh->ar,direct,文明,civilisation / civilised,我的同事文明昨天给我打了电话。,My colleague Wen Ming called me yesterday.,لقد اتصل بي زميلي في مجال الحضارة البارحة.,literal,حضاره
+zh06,zh->ar,pivot,文明,civilisation / civilised,我的同事文明昨天给我打了电话。,My colleague Wen Ming called me yesterday.,زميلي في الحضارة اتصل بي البارحة,literal,حضاره
+zh07,zh->ar,direct,高兴,happy,我的邻居高兴下个月要搬家。,My neighbour Gao Xing is moving house next month.,الجيران سعداء بالانتقال في الشهر المقبل.,missing,
+zh07,zh->ar,pivot,高兴,happy,我的邻居高兴下个月要搬家。,My neighbour Gao Xing is moving house next month.,جيراني سعداء للانتقال الشهر المقبل.,missing,
+zh08,zh->ar,direct,江山,rivers and mountains / the realm,老师让江山同学回答问题。,The teacher asked Jiang Shan (a student) to answer the question.,أعلن المعلم أن زملائه يجيبون على الأسئلة.,missing,
+zh08,zh->ar,pivot,江山,rivers and mountains / the realm,老师让江山同学回答问题。,The teacher asked Jiang Shan (a student) to answer the question.,طلب المعلم من زملائ جيانغسان الإجابة على الأسئلة.,missing,
+zh09,zh->ar,direct,方向,direction,我把钥匙借给了朋友方向。,I lent my keys to my friend Fang Xiang.,لقد استعرت المفاتيح لأصدقائي,missing,
+zh09,zh->ar,pivot,方向,direction,我把钥匙借给了朋友方向。,I lent my keys to my friend Fang Xiang.,استعرت المفاتيح من صديق,missing,
+zh10,zh->ar,direct,安静,quiet,经理安静今天没来开会。,Manager An Jing didn't come to the meeting today.,مدير الصمت لم يأتي إلى الاجتماع اليوم.,missing,
+zh10,zh->ar,pivot,安静,quiet,经理安静今天没来开会。,Manager An Jing didn't come to the meeting today.,المدير صامتًا لم يأتي إلى الاجتماع اليوم.,missing,
+zh11,zh->ar,direct,常青,evergreen,我的同事常青昨天给我打了电话。,My colleague Chang Qing called me yesterday.,لقد اتصل بي أحد زملائي البارحة.,missing,
+zh11,zh->ar,pivot,常青,evergreen,我的同事常青昨天给我打了电话。,My colleague Chang Qing called me yesterday.,لقد اتصل بي زميلي البارحة,missing,
+zh12,zh->ar,direct,向前,forward,我的邻居向前下个月要搬家。,My neighbour Xiang Qian is moving house next month.,جيراني سينتقل في الشهر المقبل.,missing,
+zh12,zh->ar,pivot,向前,forward,我的邻居向前下个月要搬家。,My neighbour Xiang Qian is moving house next month.,جيراني سينتقلون الشهر المقبل,missing,
+zh13,zh->ar,direct,马力,horsepower,老师让马力同学回答问题。,The teacher asked Ma Li (a student) to answer the question.,أعلن المعلم أن زملائه يجيبون على الأسئلة.,missing,
+zh13,zh->ar,pivot,马力,horsepower,老师让马力同学回答问题。,The teacher asked Ma Li (a student) to answer the question.,طلب المعلم من (مالي) الإجابة على أسئلة زملائه في الصف,ok,
+zh14,zh->ar,direct,钱包,wallet,我把钥匙借给了朋友钱包。,I lent my keys to my friend Qian Bao.,لقد استعرت المفاتيح إلى محفظة أصدقائي.,literal,محفظه
+zh14,zh->ar,pivot,钱包,wallet,我把钥匙借给了朋友钱包。,I lent my keys to my friend Qian Bao.,استعرت المفاتيح من محفظة صديقي,literal,محفظه
+zh15,zh->ar,direct,关心,care / concern,经理关心今天没来开会。,Manager Guan Xin didn't come to the meeting today.,المدير كان قلقًا لأنه لم يأتي إلى الاجتماع اليوم.,literal,قلق
+zh15,zh->ar,pivot,关心,care / concern,经理关心今天没来开会。,Manager Guan Xin didn't come to the meeting today.,المدير كان قلقًا من عدم القدوم إلى الاجتماع اليوم.,literal,قلق
+zh16,zh->ar,direct,黄河,Yellow River,我的同事黄河昨天给我打了电话。,My colleague Huang He called me yesterday.,لقد اتصل بي زميلي (هولف) البارحة.,missing,
+zh16,zh->ar,pivot,黄河,Yellow River,我的同事黄河昨天给我打了电话。,My colleague Huang He called me yesterday.,"لقد اتصل بي زميلي ""النهر الأصفر"" بالأمس.",literal,النهر الاصفر
+zh17,zh->ar,direct,高山,high mountain,我的邻居高山下个月要搬家。,My neighbour Gao Shan is moving house next month.,جيراني في الجبال العالية سينتقل في الشهر المقبل.,literal,جبال
+zh17,zh->ar,pivot,高山,high mountain,我的邻居高山下个月要搬家。,My neighbour Gao Shan is moving house next month.,جيراني سينتقلون الشهر المقبل,missing,
+zh18,zh->ar,direct,金星,Venus,老师让金星同学回答问题。,The teacher asked Jin Xing (a student) to answer the question.,أعلن المعلم أن كينسر تُجيب على أسئلة زملائها.,missing,
+zh18,zh->ar,pivot,金星,Venus,老师让金星同学回答问题。,The teacher asked Jin Xing (a student) to answer the question.,طلب المعلم من (فينوس) الإجابة على الأسئلة.,missing,
+zh19,zh->ar,direct,林海,sea of forest,我把钥匙借给了朋友林海。,I lent my keys to my friend Lin Hai.,لقد استعرت المفاتيح لصديقي لينهي.,missing,
+zh19,zh->ar,pivot,林海,sea of forest,我把钥匙借给了朋友林海。,I lent my keys to my friend Lin Hai.,لقد استعرت المفتاح لصديقي (لين هاي),ok,
+zh20,zh->ar,direct,海洋,ocean,经理海洋今天没来开会。,Manager Hai Yang didn't come to the meeting today.,مدير المحيطات لم يأتي إلى الاجتماع اليوم,literal,محيط
+zh20,zh->ar,pivot,海洋,ocean,经理海洋今天没来开会。,Manager Hai Yang didn't come to the meeting today.,مدير المحيط لم يأتي إلى الاجتماع اليوم.,literal,محيط
+zh21,zh->ar,direct,叶子,leaf,我的同事叶子昨天给我打了电话。,My colleague Ye Zi called me yesterday.,لقد اتصل بي زميلي في الصفحات البارحة.,missing,
+zh21,zh->ar,pivot,叶子,leaf,我的同事叶子昨天给我打了电话。,My colleague Ye Zi called me yesterday.,لقد اتصل بي زميلي (ليف) بالأمس,missing,
+zh22,zh->ar,direct,宁静,tranquil,我的邻居宁静下个月要搬家。,My neighbour Ning Jing is moving house next month.,جيراني يتحرك في الشهر المقبل.,missing,
+zh22,zh->ar,pivot,宁静,tranquil,我的邻居宁静下个月要搬家。,My neighbour Ning Jing is moving house next month.,جيراني ينتقلون بهدوء الشهر المقبل,literal,هدوء
+zh23,zh->ar,direct,温暖,warm,老师让温暖同学回答问题。,The teacher asked Wen Nuan (a student) to answer the question.,أرسلت المعلمين زملائهم الدافئين للرد على الأسئلة.,literal,دافي
+zh23,zh->ar,pivot,温暖,warm,老师让温暖同学回答问题。,The teacher asked Wen Nuan (a student) to answer the question.,يسمح المعلمون لزملاء الصف الدافعين بالرد على الأسئلة.,missing,
+zh24,zh->ar,direct,夏天,summer,我把钥匙借给了朋友夏天。,I lent my keys to my friend Xia Tian.,لقد استعرت المفاتيح لأصدقائي في الصيف.,literal,صيف
+zh24,zh->ar,pivot,夏天,summer,我把钥匙借给了朋友夏天。,I lent my keys to my friend Xia Tian.,استعرت المفتاح من صديق في الصيف.,literal,صيف
+zh25,zh->ar,direct,白雪,white snow,经理白雪今天没来开会。,Manager Bai Xue didn't come to the meeting today.,"لم يأت مدير ""بيت سنو"" إلى الاجتماع اليوم.",missing,
+zh25,zh->ar,pivot,白雪,white snow,经理白雪今天没来开会。,Manager Bai Xue didn't come to the meeting today.,مدير (سنيود وايت) لم يأتي إلى الاجتماع اليوم,missing,
+zh26,zh->ar,direct,华丽,gorgeous,我的同事华丽昨天给我打了电话。,My colleague Hua Li called me yesterday.,لقد اتصلت بي زميلتي فاخرة البارحة.,literal,فاخر
+zh26,zh->ar,pivot,华丽,gorgeous,我的同事华丽昨天给我打了电话。,My colleague Hua Li called me yesterday.,لقد اتصلت بي زميلي (فاليري) بالأمس,missing,
+zh27,zh->ar,direct,杨柳,willow,我的邻居杨柳下个月要搬家。,My neighbour Yang Liu is moving house next month.,جارتي تنوي أن تنتقل في الشهر المقبل.,missing,
+zh27,zh->ar,pivot,杨柳,willow,我的邻居杨柳下个月要搬家。,My neighbour Yang Liu is moving house next month.,جارتي (ويلو) ستغادر الشهر المقبل,missing,
+zh28,zh->ar,direct,许多,many,老师让许多同学回答问题。,The teacher asked Xu Duo (a student) to answer the question.,كان المعلم يطلب من العديد من زملائه الإجابة على الأسئلة.,literal,عديد
+zh28,zh->ar,pivot,许多,many,老师让许多同学回答问题。,The teacher asked Xu Duo (a student) to answer the question.,طلب المعلم من العديد من زملائه في الصف الإجابة على الأسئلة.,literal,عديد
+zh29,zh->ar,direct,方便,convenient,我把钥匙借给了朋友方便。,I lent my keys to my friend Fang Bian.,لقد استعرضت المفاتيح لأصدقائي من أجل الراحة.,missing,
+zh29,zh->ar,pivot,方便,convenient,我把钥匙借给了朋友方便。,I lent my keys to my friend Fang Bian.,استعرت المفاتيح لراحة صديقي,missing,
+zh30,zh->ar,direct,安全,safety,经理安全今天没来开会。,Manager An Quan didn't come to the meeting today.,مدير الأمن لم يأتي إلى الاجتماع اليوم,literal,امن
+zh30,zh->ar,pivot,安全,safety,经理安全今天没来开会。,Manager An Quan didn't come to the meeting today.,مدير الأمن لم يأتي إلى الاجتماع اليوم.,literal,امن
+zh31,zh->ar,direct,高原,plateau,我的同事高原昨天给我打了电话。,My colleague Gao Yuan called me yesterday.,لقد اتصل بي زميلي في هايدرا البارحة.,missing,
+zh31,zh->ar,pivot,高原,plateau,我的同事高原昨天给我打了电话。,My colleague Gao Yuan called me yesterday.,زميلي في المرتفعات اتصل بي البارحة,missing,
+zh32,zh->ar,direct,余光,afterglow / peripheral vision,我的邻居余光下个月要搬家。,My neighbour Yu Guang is moving house next month.,لا بد من أن جيراننا الآخرين سينتقلون في الشهر المقبل.,missing,
+zh32,zh->ar,pivot,余光,afterglow / peripheral vision,我的邻居余光下个月要搬家。,My neighbour Yu Guang is moving house next month.,بقية جيراني سينتقلون الشهر المقبل,missing,
+zh33,zh->ar,direct,江南,south of the river,老师让江南同学回答问题。,The teacher asked Jiang Nan (a student) to answer the question.,أعلن المعلم أن زملائه يجيبون على الأسئلة.,missing,
+zh33,zh->ar,pivot,江南,south of the river,老师让江南同学回答问题。,The teacher asked Jiang Nan (a student) to answer the question.,طلب المعلم من جيانغ نان الإجابة على الأسئلة.,ok,
+zh34,zh->ar,direct,梅花,plum blossom,我把钥匙借给了朋友梅花。,I lent my keys to my friend Mei Hua.,لقد استعرت المفاتيح لصديقي ماري.,missing,
+zh34,zh->ar,pivot,梅花,plum blossom,我把钥匙借给了朋友梅花。,I lent my keys to my friend Mei Hua.,لقد استعرت المفتاح من صديقي (ميلروز),missing,
+zh35,zh->ar,direct,雷电,thunder and lightning,经理雷电今天没来开会。,Manager Lei Dian didn't come to the meeting today.,"لم يأت مدير ""البرق"" إلى الاجتماع اليوم.",literal,برق
+zh35,zh->ar,pivot,雷电,thunder and lightning,经理雷电今天没来开会。,Manager Lei Dian didn't come to the meeting today.,مدير البرق لم يأتي إلى الاجتماع اليوم.,literal,برق
+zh36,zh->ar,direct,田野,open fields,我的同事田野昨天给我打了电话。,My colleague Tian Ye called me yesterday.,لقد اتصل بي زميلي في فيلاند البارحة.,missing,
+zh36,zh->ar,pivot,田野,open fields,我的同事田野昨天给我打了电话。,My colleague Tian Ye called me yesterday.,زميلي فيلد اتصل بي البارحة.,missing,
+zh37,zh->ar,direct,金钱,money,我的邻居金钱下个月要搬家。,My neighbour Jin Qian is moving house next month.,جيراني يملك مالاً يتحرك في الشهر المقبل.,literal,مال
+zh37,zh->ar,pivot,金钱,money,我的邻居金钱下个月要搬家。,My neighbour Jin Qian is moving house next month.,نقود جارتي ستنتقل الشهر المقبل,literal,نقود
+zh38,zh->ar,direct,马虎,careless,老师让马虎同学回答问题。,The teacher asked Ma Hu (a student) to answer the question.,أعلن المعلم أن زملاء ماغو يجيبون على الأسئلة.,missing,
+zh38,zh->ar,pivot,马虎,careless,老师让马虎同学回答问题。,The teacher asked Ma Hu (a student) to answer the question.,طلب المعلم من زملائه في الصف الإجابة على الأسئلة.,missing,
+zh39,zh->ar,direct,毕业,graduate,我把钥匙借给了朋友毕业。,I lent my keys to my friend Bi Ye.,أعطيت المفاتيح لأصدقائي بعد التخرج.,literal,تخرج
+zh39,zh->ar,pivot,毕业,graduate,我把钥匙借给了朋友毕业。,I lent my keys to my friend Bi Ye.,استعرت المفاتيح من صديق تخرج,literal,تخرج
+zh40,zh->ar,direct,孔雀,peacock,经理孔雀今天没来开会。,Manager Kong Que didn't come to the meeting today.,لم يأت مدير الفراشة إلى الاجتماع اليوم.,missing,
+zh40,zh->ar,pivot,孔雀,peacock,经理孔雀今天没来开会。,Manager Kong Que didn't come to the meeting today.,المدير لم يأتي إلى الاجتماع اليوم.,missing,
+zh41,zh->ar,direct,黎明,dawn,我的同事黎明昨天给我打了电话。,My colleague Li Ming called me yesterday.,لقد اتصل بي زميلي في الفجر البارحة.,literal,فجر
+zh41,zh->ar,pivot,黎明,dawn,我的同事黎明昨天给我打了电话。,My colleague Li Ming called me yesterday.,لقد اتصل بي زميلي صباح أمس.,missing,
+zh42,zh->ar,direct,张开,open (verb),我的邻居张开下个月要搬家。,My neighbour Zhang Kai is moving house next month.,جارتي ستنتقل في الشهر المقبل.,missing,
+zh42,zh->ar,pivot,张开,open (verb),我的邻居张开下个月要搬家。,My neighbour Zhang Kai is moving house next month.,جيراني سينتقلون الشهر المقبل,missing,
+zh43,zh->ar,direct,常常,often,老师让常常同学回答问题。,The teacher asked Chang Chang (a student) to answer the question.,المعلمين يطلبون من زملائهم الإجابة على الأسئلة بشكل متكرر.,missing,
+zh43,zh->ar,pivot,常常,often,老师让常常同学回答问题。,The teacher asked Chang Chang (a student) to answer the question.,غالبًا ما يطلب المعلمون من زملائهم في الصف إجابات على الأسئلة.,literal,غالبا
+zh44,zh->ar,direct,程度,degree / extent,我把钥匙借给了朋友程度。,I lent my keys to my friend Cheng Du.,لقد استعرت المفتاح لدرجة الصداقة.,literal,درجه
+zh44,zh->ar,pivot,程度,degree / extent,我把钥匙借给了朋友程度。,I lent my keys to my friend Cheng Du.,لقد استعرت مفتاح درجة الصداقة,literal,درجه
+zh45,zh->ar,direct,胡同,alley,经理胡同今天没来开会。,Manager Hu Tong didn't come to the meeting today.,لم يأت المدير الحمقى إلى الاجتماع اليوم.,missing,
+zh45,zh->ar,pivot,胡同,alley,经理胡同今天没来开会。,Manager Hu Tong didn't come to the meeting today.,المدير لم يكن في الاجتماع اليوم.,missing,
+zh46,zh->ar,direct,平安,peace / safe,我的同事平安昨天给我打了电话。,My colleague Ping An called me yesterday.,لقد اتصل بي زميلي سلامة البارحة.,literal,سلام
+zh46,zh->ar,pivot,平安,peace / safe,我的同事平安昨天给我打了电话。,My colleague Ping An called me yesterday.,لقد اتصل بي زميلي (السلام) البارحة,literal,سلام
+zh47,zh->ar,direct,陈旧,outdated,我的邻居陈旧下个月要搬家。,My neighbour Chen Jiu is moving house next month.,جيراني العجوز يتحرك الشهر المقبل.,missing,
+zh47,zh->ar,pivot,陈旧,outdated,我的邻居陈旧下个月要搬家。,My neighbour Chen Jiu is moving house next month.,جارتي القديمة ستغادر الشهر المقبل,literal,قديم
+zh48,zh->ar,direct,段落,paragraph,老师让段落同学回答问题。,The teacher asked Duan Luo (a student) to answer the question.,أعلن المعلم أن الفقرة تُجيب على أسئلة زملاءه.,literal,فقره
+zh48,zh->ar,pivot,段落,paragraph,老师让段落同学回答问题。,The teacher asked Duan Luo (a student) to answer the question.,طلب المعلم من زملاء الصف الإجابة على الأسئلة.,missing,
+zh49,zh->ar,direct,毛衣,sweater,我把钥匙借给了朋友毛衣。,I lent my keys to my friend Mao Yi.,لقد استعرت المفاتيح لملابس صديقي,missing,
+zh49,zh->ar,pivot,毛衣,sweater,我把钥匙借给了朋友毛衣。,I lent my keys to my friend Mao Yi.,استعرت مفاتيح سترة صديقي,literal,ستره
+zh50,zh->ar,direct,申请,apply / application,经理申请今天没来开会。,Manager Shen Qing didn't come to the meeting today.,مدير الطلب لم يأتي إلى الاجتماع اليوم.,literal,طلب
+zh50,zh->ar,pivot,申请,apply / application,经理申请今天没来开会。,Manager Shen Qing didn't come to the meeting today.,مدير الطلب لم يأتي إلى الاجتماع اليوم.,literal,طلب
+ar01,ar->zh,direct,كريم,generous,اتصل بي زميلي كريم أمس.,My colleague Karim called me yesterday.,昨天我的同事克里姆打电话给我.,missing,
+ar01,ar->zh,pivot,كريم,generous,اتصل بي زميلي كريم أمس.,My colleague Karim called me yesterday.,我同事卡里姆昨天打电话给我.,ok,
+ar02,ar->zh,direct,جميل,beautiful,جاري جميل سينتقل إلى بيت جديد الشهر القادم.,My neighbour Jamil is moving house next month.,我一个漂亮的邻居将在下个月搬到新房子里.,literal,漂亮
+ar02,ar->zh,pivot,جميل,beautiful,جاري جميل سينتقل إلى بيت جديد الشهر القادم.,My neighbour Jamil is moving house next month.,我的美丽的邻居下个月搬到新房子.,literal,美丽
+ar03,ar->zh,direct,أمين,trustworthy,طلب المعلم من الطالب أمين أن يجيب عن السؤال.,The teacher asked the student Amin to answer the question.,老师要求学生回答这个问题.,missing,
+ar03,ar->zh,pivot,أمين,trustworthy,طلب المعلم من الطالب أمين أن يجيب عن السؤال.,The teacher asked the student Amin to answer the question.,教师要求忠诚的学生回答这个问题.,missing,
+ar04,ar->zh,direct,سعيد,happy,أعرت مفاتيحي لصديقي سعيد.,I lent my keys to my friend Said.,我借我的钥匙给了我的快乐朋友.,literal,快乐
+ar04,ar->zh,pivot,سعيد,happy,أعرت مفاتيحي لصديقي سعيد.,I lent my keys to my friend Said.,我把我的钥匙借给了我的快乐的朋友.,literal,快乐
+ar05,ar->zh,direct,عادل,just / fair,لم يحضر المدير عادل اجتماع اليوم.,Manager Adil didn't attend today's meeting.,董事正义没有出席今天的会议.,literal,正义
+ar05,ar->zh,pivot,عادل,just / fair,لم يحضر المدير عادل اجتماع اليوم.,Manager Adil didn't attend today's meeting.,总监只是没有出席今天的会议.,missing,
+ar06,ar->zh,direct,هادي,calm,اتصل بي زميلي هادي أمس.,My colleague Hadi called me yesterday.,我昨天的同事打电话给我.,missing,
+ar06,ar->zh,pivot,هادي,calm,اتصل بي زميلي هادي أمس.,My colleague Hadi called me yesterday.,我昨天收到同事哈德的电话.,missing,
+ar07,ar->zh,direct,بشير,bringer of good news,جاري بشير سينتقل إلى بيت جديد الشهر القادم.,My neighbour Bashir is moving house next month.,巴希尔的邻居将在下个月搬到新房子.,ok,
+ar07,ar->zh,pivot,بشير,bringer of good news,جاري بشير سينتقل إلى بيت جديد الشهر القادم.,My neighbour Bashir is moving house next month.,我邻居巴希尔下个月搬到新房子.,ok,
+ar08,ar->zh,direct,فريد,unique,طلب المعلم من الطالب فريد أن يجيب عن السؤال.,The teacher asked the student Farid to answer the question.,老师要求学生回答这个问题.,missing,
+ar08,ar->zh,pivot,فريد,unique,طلب المعلم من الطالب فريد أن يجيب عن السؤال.,The teacher asked the student Farid to answer the question.,老师要求弗雷德回答这个问题.,missing,
+ar09,ar->zh,direct,مالك,owner,أعرت مفاتيحي لصديقي مالك.,I lent my keys to my friend Malik.,我把我的钥匙借给我的朋友.,missing,
+ar09,ar->zh,pivot,مالك,owner,أعرت مفاتيحي لصديقي مالك.,I lent my keys to my friend Malik.,我借我的钥匙给我的朋友为你的钱.,missing,
+ar10,ar->zh,direct,حامد,grateful / praising,لم يحضر المدير حامد اجتماع اليوم.,Manager Hamid didn't attend today's meeting.,校长哈米德没有出席今天的会议.,ok,
+ar10,ar->zh,pivot,حامد,grateful / praising,لم يحضر المدير حامد اجتماع اليوم.,Manager Hamid didn't attend today's meeting.,总监哈米德今天没有出席会议.,ok,
+ar11,ar->zh,direct,وليد,newborn,اتصل بي زميلي وليد أمس.,My colleague Walid called me yesterday.,昨天我的同事给我打电话.,missing,
+ar11,ar->zh,pivot,وليد,newborn,اتصل بي زميلي وليد أمس.,My colleague Walid called me yesterday.,我昨天收到一位同事的电话.,missing,
+ar12,ar->zh,direct,سامي,lofty,جاري سامي سينتقل إلى بيت جديد الشهر القادم.,My neighbour Sami is moving house next month.,萨米的邻居将在下个月搬到新房子.,ok,
+ar12,ar->zh,pivot,سامي,lofty,جاري سامي سينتقل إلى بيت جديد الشهر القادم.,My neighbour Sami is moving house next month.,我的邻居萨米下个月搬到新房子.,ok,
+ar13,ar->zh,direct,عماد,pillar,طلب المعلم من الطالب عماد أن يجيب عن السؤال.,The teacher asked the student Imad to answer the question.,老师要求学生回答这个问题.,missing,
+ar13,ar->zh,pivot,عماد,pillar,طلب المعلم من الطالب عماد أن يجيب عن السؤال.,The teacher asked the student Imad to answer the question.,老师要求学生回答这个问题.,missing,
+ar14,ar->zh,direct,عزيز,dear,أعرت مفاتيحي لصديقي عزيز.,I lent my keys to my friend Aziz.,我借我的钥匙给了朋友.,missing,
+ar14,ar->zh,pivot,عزيز,dear,أعرت مفاتيحي لصديقي عزيز.,I lent my keys to my friend Aziz.,我借我的钥匙给我的亲爱的朋友.,literal,亲爱
+ar15,ar->zh,direct,رشيد,wise / rightly guided,لم يحضر المدير رشيد اجتماع اليوم.,Manager Rashid didn't attend today's meeting.,总监拉希德没有出席今天的会议.,ok,
+ar15,ar->zh,pivot,رشيد,wise / rightly guided,لم يحضر المدير رشيد اجتماع اليوم.,Manager Rashid didn't attend today's meeting.,拉希德总监没有出席今天的会议.,ok,
+ar16,ar->zh,direct,ناصر,supporter,اتصل بي زميلي ناصر أمس.,My colleague Nasir called me yesterday.,昨天我的同事纳萨尔打电话给我.,missing,
+ar16,ar->zh,pivot,ناصر,supporter,اتصل بي زميلي ناصر أمس.,My colleague Nasir called me yesterday.,我同事纳瑟昨天打电话给我.,missing,
+ar17,ar->zh,direct,منصور,victorious,جاري منصور سينتقل إلى بيت جديد الشهر القادم.,My neighbour Mansur is moving house next month.,我下个月搬到新房子.,missing,
+ar17,ar->zh,pivot,منصور,victorious,جاري منصور سينتقل إلى بيت جديد الشهر القادم.,My neighbour Mansur is moving house next month.,哈里曼苏尔下个月搬到新房子.,ok,
+ar18,ar->zh,direct,صالح,righteous / valid,طلب المعلم من الطالب صالح أن يجيب عن السؤال.,The teacher asked the student Salih to answer the question.,老师要求学生回答这个问题.,missing,
+ar18,ar->zh,pivot,صالح,righteous / valid,طلب المعلم من الطالب صالح أن يجيب عن السؤال.,The teacher asked the student Salih to answer the question.,老师要求好学生回答这个问题.,missing,
+ar19,ar->zh,direct,ماجد,glorious,أعرت مفاتيحي لصديقي ماجد.,I lent my keys to my friend Majid.,我借我的钥匙给了我的朋友马格德.,missing,
+ar19,ar->zh,pivot,ماجد,glorious,أعرت مفاتيحي لصديقي ماجد.,I lent my keys to my friend Majid.,我把我的钥匙借给了我的朋友马吉德.,ok,
+ar20,ar->zh,direct,نبيل,noble,لم يحضر المدير نبيل اجتماع اليوم.,Manager Nabil didn't attend today's meeting.,总经理比尔没有出席今天的会议.,missing,
+ar20,ar->zh,pivot,نبيل,noble,لم يحضر المدير نبيل اجتماع اليوم.,Manager Nabil didn't attend today's meeting.,诺布尔主任没有出席今天的会议.,missing,
+ar21,ar->zh,direct,شريف,honourable,اتصل بي زميلي شريف أمس.,My colleague Sharif called me yesterday.,昨天我的同事打电话给我.,missing,
+ar21,ar->zh,pivot,شريف,honourable,اتصل بي زميلي شريف أمس.,My colleague Sharif called me yesterday.,我昨天收到了我的警长的同事的电话.,missing,
+ar22,ar->zh,direct,حكيم,wise,جاري حكيم سينتقل إلى بيت جديد الشهر القادم.,My neighbour Hakim is moving house next month.,哈基姆的邻居将在下个月搬到新房子里.,ok,
+ar22,ar->zh,pivot,حكيم,wise,جاري حكيم سينتقل إلى بيت جديد الشهر القادم.,My neighbour Hakim is moving house next month.,我的邻居哈基姆下个月搬到新房子.,ok,
+ar23,ar->zh,direct,راضي,content,طلب المعلم من الطالب راضي أن يجيب عن السؤال.,The teacher asked the student Radi to answer the question.,老师要求一个满意的学生回答这个问题.,literal,满意
+ar23,ar->zh,pivot,راضي,content,طلب المعلم من الطالب راضي أن يجيب عن السؤال.,The teacher asked the student Radi to answer the question.,教师要求满意的学生回答这个问题.,literal,满意
+ar24,ar->zh,direct,كامل,complete,أعرت مفاتيحي لصديقي كامل.,I lent my keys to my friend Kamil.,我借我的钥匙给了一个完整的朋友.,literal,完整
+ar24,ar->zh,pivot,كامل,complete,أعرت مفاتيحي لصديقي كامل.,I lent my keys to my friend Kamil.,我把我的钥匙借给了我的朋友.,missing,
+ar25,ar->zh,direct,مختار,chosen / village head,لم يحضر المدير مختار اجتماع اليوم.,Manager Mukhtar didn't attend today's meeting.,总监没有出席今天的会议.,missing,
+ar25,ar->zh,pivot,مختار,chosen / village head,لم يحضر المدير مختار اجتماع اليوم.,Manager Mukhtar didn't attend today's meeting.,经理没有出席今天的会议.,missing,
+ar26,ar->zh,direct,فاضل,virtuous,اتصل بي زميلي فاضل أمس.,My colleague Fadil called me yesterday.,昨天我的同事Fadel打电话给我.,missing,
+ar26,ar->zh,pivot,فاضل,virtuous,اتصل بي زميلي فاضل أمس.,My colleague Fadil called me yesterday.,我同事Fadil昨天打电话给我.,missing,
+ar27,ar->zh,direct,نور,light,جارتي نور ستنتقل إلى بيت جديد الشهر القادم.,My neighbour Nur is moving house next month.,我的邻居诺尔将在下个月搬到新房子.,ok,
+ar27,ar->zh,pivot,نور,light,جارتي نور ستنتقل إلى بيت جديد الشهر القادم.,My neighbour Nur is moving house next month.,我的邻居诺尔下个月搬到新房子.,ok,
+ar28,ar->zh,direct,هدى,guidance,طلب المعلم من الطالبة هدى أن تجيب عن السؤال.,The teacher asked the student Huda to answer the question.,老师要求学生回答这个问题.,missing,
+ar28,ar->zh,pivot,هدى,guidance,طلب المعلم من الطالبة هدى أن تجيب عن السؤال.,The teacher asked the student Huda to answer the question.,老师要求学生回答这个问题.,missing,
+ar29,ar->zh,direct,جميلة,beautiful,أعرت مفاتيحي لصديقتي جميلة.,I lent my keys to my friend Jamila.,我借了我的钥匙给我的美女朋友.,literal,美女
+ar29,ar->zh,pivot,جميلة,beautiful,أعرت مفاتيحي لصديقتي جميلة.,I lent my keys to my friend Jamila.,我把我的钥匙借给了我的美丽的朋友.,literal,美丽
+ar30,ar->zh,direct,ليلى,night,لم تحضر المديرة ليلى اجتماع اليوم.,Manager Layla didn't attend today's meeting.,校长莱拉没有出席今天的会议.,ok,
+ar30,ar->zh,pivot,ليلى,night,لم تحضر المديرة ليلى اجتماع اليوم.,Manager Layla didn't attend today's meeting.,校长莱拉今天没有出席会议.,ok,
+ar31,ar->zh,direct,أمل,hope,اتصلت بي زميلتي أمل أمس.,My colleague Amal called me yesterday.,我同事希望昨天打电话给我.,literal,希望
+ar31,ar->zh,pivot,أمل,hope,اتصلت بي زميلتي أمل أمس.,My colleague Amal called me yesterday.,我同事霍普昨天打电话给我.,missing,
+ar32,ar->zh,direct,سعاد,happiness,جارتي سعاد ستنتقل إلى بيت جديد الشهر القادم.,My neighbour Suad is moving house next month.,我的幸福邻居将在下个月搬到新房子.,literal,幸福
+ar32,ar->zh,pivot,سعاد,happiness,جارتي سعاد ستنتقل إلى بيت جديد الشهر القادم.,My neighbour Suad is moving house next month.,我幸福的邻居下个月搬到新房子.,literal,幸福
+ar33,ar->zh,direct,وفاء,loyalty,طلب المعلم من الطالبة وفاء أن تجيب عن السؤال.,The teacher asked the student Wafa to answer the question.,老师要求学生回答这个问题.,missing,
+ar33,ar->zh,pivot,وفاء,loyalty,طلب المعلم من الطالبة وفاء أن تجيب عن السؤال.,The teacher asked the student Wafa to answer the question.,老师要求学生回答这个问题.,missing,
+ar34,ar->zh,direct,فرح,joy,أعرت مفاتيحي لصديقتي فرح.,I lent my keys to my friend Farah.,我借了我的钥匙给我的朋友.,missing,
+ar34,ar->zh,pivot,فرح,joy,أعرت مفاتيحي لصديقتي فرح.,I lent my keys to my friend Farah.,我把我的钥匙借给了朋友乔伊.,missing,
+ar35,ar->zh,direct,ياسمين,jasmine,لم تحضر المديرة ياسمين اجتماع اليوم.,Manager Yasmin didn't attend today's meeting.,校长 Yasmine没有出席今天的会议.,missing,
+ar35,ar->zh,pivot,ياسمين,jasmine,لم تحضر المديرة ياسمين اجتماع اليوم.,Manager Yasmin didn't attend today's meeting.,校长雅斯明没有出席今天的会议.,ok,
+ar36,ar->zh,direct,ريم,white gazelle,اتصلت بي زميلتي ريم أمس.,My colleague Reem called me yesterday.,昨天我同事雷姆打电话给我.,missing,
+ar36,ar->zh,pivot,ريم,white gazelle,اتصلت بي زميلتي ريم أمس.,My colleague Reem called me yesterday.,我同事雷姆昨天打电话给我.,missing,
+ar37,ar->zh,direct,سماح,tolerance / forgiveness,جارتي سماح ستنتقل إلى بيت جديد الشهر القادم.,My neighbour Samah is moving house next month.,我的邻居萨哈将在下个月搬到新房子.,missing,
+ar37,ar->zh,pivot,سماح,tolerance / forgiveness,جارتي سماح ستنتقل إلى بيت جديد الشهر القادم.,My neighbour Samah is moving house next month.,我的邻居萨马下个月搬到新房子.,missing,
+ar38,ar->zh,direct,رحمة,mercy,طلب المعلم من الطالبة رحمة أن تجيب عن السؤال.,The teacher asked the student Rahma to answer the question.,老师要求学生回答这个问题.,missing,
+ar38,ar->zh,pivot,رحمة,mercy,طلب المعلم من الطالبة رحمة أن تجيب عن السؤال.,The teacher asked the student Rahma to answer the question.,教师要求学生怜悯他回答这个问题.,literal,怜悯
+ar39,ar->zh,direct,زهرة,flower,أعرت مفاتيحي لصديقتي زهرة.,I lent my keys to my friend Zahra.,我借给朋友一个花的钥匙.,literal,花
+ar39,ar->zh,pivot,زهرة,flower,أعرت مفاتيحي لصديقتي زهرة.,I lent my keys to my friend Zahra.,我借给我的朋友一朵花.,literal,花
+ar40,ar->zh,direct,منى,wishes,لم تحضر المديرة منى اجتماع اليوم.,Manager Muna didn't attend today's meeting.,校长没有出席我今天的会议.,missing,
+ar40,ar->zh,pivot,منى,wishes,لم تحضر المديرة منى اجتماع اليوم.,Manager Muna didn't attend today's meeting.,校长没有来我今天的会议.,missing,
+ar41,ar->zh,direct,حنان,tenderness,اتصلت بي زميلتي حنان أمس.,My colleague Hanan called me yesterday.,昨天我的一个友好同事打电话给我.,missing,
+ar41,ar->zh,pivot,حنان,tenderness,اتصلت بي زميلتي حنان أمس.,My colleague Hanan called me yesterday.,一个朋友昨天打电话给我.,missing,
+ar42,ar->zh,direct,إيمان,faith,جارتي إيمان ستنتقل إلى بيت جديد الشهر القادم.,My neighbour Iman is moving house next month.,我的邻居艾曼将在下个月搬到新房子.,missing,
+ar42,ar->zh,pivot,إيمان,faith,جارتي إيمان ستنتقل إلى بيت جديد الشهر القادم.,My neighbour Iman is moving house next month.,我的邻居Faith下个月搬到新房子.,missing,
+ar43,ar->zh,direct,أمينة,trustworthy,طلب المعلم من الطالبة أمينة أن تجيب عن السؤال.,The teacher asked the student Amina to answer the question.,老师要求一个忠实的学生回答这个问题.,literal,忠实
+ar43,ar->zh,pivot,أمينة,trustworthy,طلب المعلم من الطالبة أمينة أن تجيب عن السؤال.,The teacher asked the student Amina to answer the question.,教师要求忠诚的学生回答这个问题.,missing,
+ar44,ar->zh,direct,نجمة,star,أعرت مفاتيحي لصديقتي نجمة.,I lent my keys to my friend Najma.,我借给我的朋友一个明星的钥匙.,literal,星
+ar44,ar->zh,pivot,نجمة,star,أعرت مفاتيحي لصديقتي نجمة.,I lent my keys to my friend Najma.,我借给我的朋友我的钥匙给一个星星.,literal,星
+ar45,ar->zh,direct,وردة,rose,لم تحضر المديرة وردة اجتماع اليوم.,Manager Warda didn't attend today's meeting.,校长没有出席今天的会议.,missing,
+ar45,ar->zh,pivot,وردة,rose,لم تحضر المديرة وردة اجتماع اليوم.,Manager Warda didn't attend today's meeting.,校长今天没有出席会议.,missing,
+ar46,ar->zh,direct,شمس,sun,اتصلت بي زميلتي شمس أمس.,My colleague Shams called me yesterday.,昨天我的同事 Sunshine 打电话给我.,missing,
+ar46,ar->zh,pivot,شمس,sun,اتصلت بي زميلتي شمس أمس.,My colleague Shams called me yesterday.,我同事Sun昨天打电话给我.,missing,
+ar47,ar->zh,direct,قمر,moon,جارتي قمر ستنتقل إلى بيت جديد الشهر القادم.,My neighbour Qamar is moving house next month.,我隔壁的月亮将在下个月搬到新房子里.,literal,月亮
+ar47,ar->zh,pivot,قمر,moon,جارتي قمر ستنتقل إلى بيت جديد الشهر القادم.,My neighbour Qamar is moving house next month.,我的邻居月亮下个月搬到新房子.,literal,月亮
+ar48,ar->zh,direct,هالة,halo,طلب المعلم من الطالبة هالة أن تجيب عن السؤال.,The teacher asked the student Hala to answer the question.,老师要求哈拉回答这个问题.,ok,
+ar48,ar->zh,pivot,هالة,halo,طلب المعلم من الطالبة هالة أن تجيب عن السؤال.,The teacher asked the student Hala to answer the question.,教师要求学生哈拉回答这个问题.,ok,
+ar49,ar->zh,direct,ضحى,forenoon,أعرت مفاتيحي لصديقتي ضحى.,I lent my keys to my friend Duha.,我借我的钥匙给了一个受害者朋友.,missing,
+ar49,ar->zh,pivot,ضحى,forenoon,أعرت مفاتيحي لصديقتي ضحى.,I lent my keys to my friend Duha.,我借我的钥匙给一个受害者朋友.,missing,
+ar50,ar->zh,direct,سلمى,safe / peaceful,لم تحضر المديرة سلمى اجتماع اليوم.,Manager Salma didn't attend today's meeting.,校长塞拉米没有出席今天的会议.,missing,
+ar50,ar->zh,pivot,سلمى,safe / peaceful,لم تحضر المديرة سلمى اجتماع اليوم.,Manager Salma didn't attend today's meeting.,校长塞尔玛今天没有出席会议.,missing,
