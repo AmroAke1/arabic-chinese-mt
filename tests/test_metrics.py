@@ -74,3 +74,44 @@ def test_punctuation_only_difference_vanishes_after_normalizing():
     s = score(hyps, refs, "zh")
     assert s["bleu"] < 100
     assert s["bleu_norm"] == pytest.approx(100.0) and s["chrf++_norm"] == pytest.approx(100.0)
+
+
+def test_chrf_plus_plus_undercounts_chinese_but_chrf_does_not():
+    # One extra character at the end: almost right at character level, but the whole
+    # sentence is a single space-free "word", so chrF++'s word part gives no credit.
+    refs = ["今天火车因为下雪晚点了", "学生昨天去了市图书馆"]
+    hyps = ["今天火车因为下雪晚点了吗", "学生昨天去了市图书馆吗"]
+    s = score(hyps, refs, "zh")
+    assert s["chrf"] > 85
+    assert s["chrf++"] < s["chrf"] - 10
+
+
+def test_chrf_columns_and_bootstrap_include_plain_chrf():
+    s = score(REFS_ZH, REFS_ZH, "zh")
+    assert s["chrf"] == pytest.approx(100.0) and s["chrf_norm"] == pytest.approx(100.0)
+    p = paired_bootstrap(REFS_ZH, ["火车", "学生", "天气"], REFS_ZH, "zh", n=20, seed=1)
+    assert set(p) == {"p_a_better_bleu", "p_a_better_chrf++", "p_a_better_chrf"}
+
+
+def test_fast_bootstrap_matches_rescoring_each_resample():
+    """The bootstrap sums saved per-sentence statistics; it must equal full re-scoring."""
+    import random
+
+    from metrics import scorers
+
+    refs = ["今天火车因为下雪晚点了", "学生昨天去了市图书馆", "城市的天气很好", "我们现在有一只老鼠"] * 5
+    hyps_a = [r if i % 3 else "火车晚点" for i, r in enumerate(refs)]
+    hyps_b = [r if i % 2 else "天气" for i, r in enumerate(refs)]
+    n, seed = 30, 7
+    metrics = dict(zip(("bleu", "chrf++", "chrf"), scorers("zh")))
+    rng = random.Random(seed)
+    wins = {k: 0 for k in metrics}
+    for _ in range(n):
+        idx = [rng.randrange(len(refs)) for _ in range(len(refs))]
+        r = [refs[i] for i in idx]
+        for k, m in metrics.items():
+            if (m.corpus_score([hyps_a[i] for i in idx], [r]).score
+                    > m.corpus_score([hyps_b[i] for i in idx], [r]).score):
+                wins[k] += 1
+    expected = {f"p_a_better_{k}": v / n for k, v in wins.items()}
+    assert paired_bootstrap(hyps_a, hyps_b, refs, "zh", n=n, seed=seed) == expected

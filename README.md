@@ -82,7 +82,8 @@ We do not use the UN Parallel Corpus because another group trains on it.
 ## Metrics and why they fit
 
 - **Corpus BLEU** is the course floor. It is weak for our pair. Arabic is morphologically rich, so one word can carry a pronoun, a preposition and number, and a correct variant gets no credit. Chinese has no spaces, so BLEU needs a Chinese tokenizer (sacreBLEU `zh`); for Arabic output we use `13a`.
-- **chrF++** scores character n-grams plus word n-grams. It gives partial credit for Arabic inflections and does not depend on Chinese word segmentation.
+- **chrF** scores character n-grams only, and **chrF++** adds word bigrams. Both give partial credit for Arabic inflections. chrF++ finds words by splitting on spaces, which works for Arabic but not for Chinese: Chinese has no spaces, so each sentence becomes one or two giant "words" and the word part scores near zero. We therefore read **chrF for Chinese output** (Arabic → Chinese) and **chrF++ for Arabic output** (Chinese → Arabic). Both are in `results/metrics.csv`.
+- **Punctuation-normalized scores** (`*_norm`): the LoRA adapter learned to write Chinese punctuation (`。`) and base NLLB did not, so raw scores partly reward punctuation. `src/metrics.py` also scores outputs and references after unifying punctuation and removing spaces next to Chinese characters. Raw BLEU stays the course floor.
 - **COMET** (`Unbabel/wmt22-comet-da`) compares meaning with a neural model, so a correct paraphrase is not punished.
 - **LLM judge with human calibration** checks what the metrics cannot: who did what to whom, names, numbers and negation.
 

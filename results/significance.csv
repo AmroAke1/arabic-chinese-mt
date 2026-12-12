@@ -1,0 +1,13 @@
+direction,system_a,system_b,scoring,samples,seed,p_a_better_bleu,p_a_better_chrf++,p_a_better_chrf
+ar-zh,direct,pivot,raw,1000,42,0.026,0.0,0.0
+ar-zh,direct,pivot,normalized,1000,42,0.042,0.076,0.0
+ar-zh,adapter,direct,raw,1000,42,1.0,1.0,1.0
+ar-zh,adapter,direct,normalized,1000,42,1.0,1.0,0.871
+ar-zh,adapter,pivot,raw,1000,42,1.0,0.895,1.0
+ar-zh,adapter,pivot,normalized,1000,42,0.942,0.982,0.004
+zh-ar,direct,pivot,raw,1000,42,0.0,0.0,0.0
+zh-ar,direct,pivot,normalized,1000,42,0.0,0.0,0.0
+zh-ar,adapter,direct,raw,1000,42,0.378,0.998,1.0
+zh-ar,adapter,direct,normalized,1000,42,0.447,1.0,1.0
+zh-ar,adapter,pivot,raw,1000,42,0.0,0.0,0.0
+zh-ar,adapter,pivot,normalized,1000,42,0.0,0.0,0.0

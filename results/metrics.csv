@@ -1,0 +1,7 @@
+direction,system,n_items,bleu,chrf,chrf++,bleu_norm,chrf_norm,chrf++_norm,bleu_signature,chrf_signature,chrf_chars_signature
+ar-zh,adapter,1012,25.46,22.6,17.09,28.31,24.9,24.29,nrefs:1|case:mixed|eff:no|tok:zh|smooth:exp|version:2.6.0,nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0,nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0
+ar-zh,direct,1012,22.43,20.7,15.85,27.03,24.67,23.32,nrefs:1|case:mixed|eff:no|tok:zh|smooth:exp|version:2.6.0,nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0,nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0
+ar-zh,pivot,1012,23.06,21.6,16.76,27.69,25.69,23.71,nrefs:1|case:mixed|eff:no|tok:zh|smooth:exp|version:2.6.0,nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0,nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0
+zh-ar,adapter,1012,9.53,41.77,37.58,10.92,41.78,38.28,nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0,nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0,nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0
+zh-ar,direct,1012,9.63,40.94,36.94,10.96,40.96,37.56,nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0,nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0,nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0
+zh-ar,pivot,1012,11.04,43.17,39.11,12.65,43.19,39.77,nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0,nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0,nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0
