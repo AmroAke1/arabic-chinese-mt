@@ -19,3 +19,4 @@ Every problem we hit, newest first.
 
 | 2026-12-13 | Abdullah | After the clone, `git status` showed about 70 files as modified | Windows had converted line endings before `core.autocrlf` was set to false. Reset tracked files with `git checkout -- .` and staged only the files I wrote, by name | Commits contain only my files |
 
+| 2026-12-13 | Abdullah | The Jev test calls on Cloudflare failed with "Please configure AI Gateway" and "Insufficient unified billing credits" | Jev is a partner model, so it is not covered by the free Workers AI quota. The team dropped the bonus, so Jev was not run and no credit was bought. The 12 failed calls stay in `judge/council_judgments.jsonl` as `error` lines for model `jev` and are ignored by the analysis | Council of three open weight models ran on the free quota (about 9,500 Neurons) |
