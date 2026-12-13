@@ -60,7 +60,7 @@ Reading of the individual disagreements: to be added after the rows have been re
 
 ## 4. Calibration against the bilingual reviewers
 
-To be added when the reviewers return the labelled sheets (`reviewer_labels_ar-zh.csv` and `reviewer_labels_zh-ar.csv` in `judge/`, local only). Run `py -3.12 judge/analyze_agreement.py` again to get the calibration kappa per direction.
+A bilingual reviewer labelled the same 50 items per direction without seeing any judge answer. The labelled sheets stay local because they contain FLORES+ text. Cohen's kappa between Claude and the reviewer: ar to zh 0.739 (agree on 42 of 50), zh to ar 0.449 (agree on 34 of 50). Council and reviewer: ar to zh 0.623 (38 of 50), zh to ar 0.248 (28 of 50). The kappa for each single judge is in `judge/agreement.json`.
 
 ## 5. Limits to state in the report
 

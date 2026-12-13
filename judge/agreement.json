@@ -80,6 +80,38 @@
         "agree": 33,
         "kappa": 0.503
       }
+    },
+    "reviewer_label_counts": {
+      "pivot": 23,
+      "direct": 18,
+      "tie": 9
+    },
+    "calibration_vs_reviewer": {
+      "claude vs reviewer": {
+        "items": 50,
+        "agree": 42,
+        "kappa": 0.739
+      },
+      "llama vs reviewer": {
+        "items": 50,
+        "agree": 36,
+        "kappa": 0.562
+      },
+      "gptoss vs reviewer": {
+        "items": 50,
+        "agree": 34,
+        "kappa": 0.51
+      },
+      "mistral vs reviewer": {
+        "items": 50,
+        "agree": 28,
+        "kappa": 0.356
+      },
+      "council vs reviewer": {
+        "items": 50,
+        "agree": 38,
+        "kappa": 0.623
+      }
     }
   },
   "zh-ar": {
@@ -162,6 +194,38 @@
         "items": 50,
         "agree": 42,
         "kappa": 0.738
+      }
+    },
+    "reviewer_label_counts": {
+      "pivot": 28,
+      "direct": 15,
+      "tie": 7
+    },
+    "calibration_vs_reviewer": {
+      "claude vs reviewer": {
+        "items": 50,
+        "agree": 34,
+        "kappa": 0.449
+      },
+      "llama vs reviewer": {
+        "items": 50,
+        "agree": 25,
+        "kappa": 0.192
+      },
+      "gptoss vs reviewer": {
+        "items": 50,
+        "agree": 29,
+        "kappa": 0.281
+      },
+      "mistral vs reviewer": {
+        "items": 50,
+        "agree": 24,
+        "kappa": 0.141
+      },
+      "council vs reviewer": {
+        "items": 50,
+        "agree": 28,
+        "kappa": 0.248
       }
     }
   }
