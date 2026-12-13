@@ -13,7 +13,7 @@ Student number 2309015991. Role: Member 3, judging (README lists me as "Abudalla
 - **Council** (`judge/run_council.py`, `tests/test_council.py`, `judge/council_judgments.jsonl`): three models from three families on Cloudflare Workers AI, `@cf/meta/llama-3.3-70b-instruct-fp8-fast`, `@cf/openai/gpt-oss-120b` and `@cf/mistralai/mistral-small-3.1-24b-instruct`. Same system prompt (the judge prompt v1) and the same input for all three, blind, both A/B orders, on the 50 reviewer items per direction (200 calls per model, 600 in total, 0 errors). The exact model id of every call is logged. The script estimates Neurons per call and stops cleanly if the free daily quota is reached.
 - **Agreement analysis** (`judge/analyze_agreement.py`, `tests/test_agreement.py`, `judge/agreement.json`): pairwise Cohen's kappa between Claude, each council member and the council majority, per direction, plus the calibration kappa against the reviewer labels once they exist. The rules were fixed before the results were seen (see `judge/FINDINGS.md`).
 - **Disagreement lister** (`judge/list_disagreements.py`): writes local, git ignored CSVs of the items where Claude and the council disagree, for reading.
-- **Protected zip** (`judge/make_protected_zip.py`): puts the FLORES+ items used into an AES encrypted zip, as the professor asked. The password is typed at run time and sent only to the professor.
+- **Protected zip** (`judge/make_protected_zip.py`, `judge/flores_items_used.zip`): puts the 278 FLORES+ items used into an AES encrypted zip, as the professor asked. The password was typed at run time and emailed only to the professor; it is not in the repo.
 - **Professor emails**: asked how to get Jev access and whether FLORES+ text may stay out of the repo (yes), then asked whether the council may use three vendors through Cloudflare Workers AI (yes, with five conditions: different model families, a tie rule decided in advance, same prompt and temperature 0, check the free budget first, state the limitation).
 
 ## Results (150 items per direction, direct against pivot, from `judge/status.py`)
@@ -41,6 +41,7 @@ Dev check of prompt v1 (intact reference against a broken copy): ar to zh 19/19 
 - **636 of 900 first-run calls had no verdict.** Output averaged about 17 tokens per call against a cap of 20. The judge writes its reasoning before the JSON verdict, so the cap cut it off. I raised the cap to 400, then to 1500 after `status.py` (which records the stop reason) showed 134 calls still reaching 400. The prompt text did not change. Final state: 900 of 900 have a verdict.
 - **Cost and budget.** I checked list prices before each rerun ($2 per million input and $10 per million output tokens for Sonnet 5.5) and kept the retries inside the credit.
 - **Privacy.** Cloudflare Workers AI states that customer content is not used to train models, so the Cloudflare route is compatible with the FLORES+ terms. The free Gemini tier was not used because its terms allow training on submitted content.
+- **Jev needed paid credits.** The Jev test calls on Cloudflare failed ("Please configure AI Gateway", "Insufficient unified billing credits"), because Jev is a partner model and is not covered by the free quota. The team dropped the bonus, so Jev was not run and no credit was bought. The council ran on the free quota (about 9,500 Neurons).
 - **Windows setup.** Clone failures on a slow connection (used a partial sparse clone), line-ending noise after the clone (reset with `git checkout -- .`), and Python 3.15 as the default (used 3.12). See `docs/problems_log.md`.
 
 ## Council and agreement (50 reviewer items per direction, details in `judge/FINDINGS.md`)
@@ -48,7 +49,8 @@ Dev check of prompt v1 (intact reference against a broken copy): ar to zh 19/19 
 - Claude against the council majority: kappa 0.74 (agree on 42 of 50) for ar to zh and 0.46 (34 of 50) for zh to ar.
 - Council majority ties: 3 of 100 order verdicts per direction (1 to 1 to 1 splits).
 - Claude and the council almost never contradict each other. They chose opposite systems on 0 items for ar to zh and 2 items for zh to ar; the other disagreements (8 and 16 items) involve a tie on one side.
-- Calibration kappa against the bilingual reviewers: pending the returned reviewer sheets.
+- Calibration against the bilingual reviewer (labels collected by Aziz, who also reran `judge/analyze_agreement.py` and committed the ID and choice only copies in `judge/calibration_labels_*.csv`): Claude against the reviewer has kappa 0.739 (42 of 50) for ar to zh and 0.449 (34 of 50) for zh to ar. The council majority has 0.623 (38 of 50) and 0.248 (28 of 50). Claude is the better calibrated judge, and the zh to ar direction is the weak one for every judge.
+- I read the 16 zh to ar disagreements next to the Chinese source, the English pivot sentence and the reviewer label (details in `judge/FINDINGS.md`). Claude matched the reviewer on 9, the council on 3 and neither on 4. In several items the English middle step changed the meaning and the pivot Arabic copied the error. The 8 ar to zh disagreements have not been read.
 
 ## Limitations
 
