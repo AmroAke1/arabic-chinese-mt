@@ -202,7 +202,7 @@ Numbers below are copied from `results/metrics.csv`, `results/comet.csv`, `judge
 ### Judge agreement and calibration
 
 - Cohen's kappa between Claude and a 3-model council (Llama 3.3 70B, gpt-oss-120b, Mistral Small 3.1), on 50 items per direction: 0.744 for ar to zh and 0.457 for zh to ar. Judges rarely contradict each other; most disagreement is about whether two translations are close enough to call a tie.
-- Calibration kappa against a bilingual human reviewer, on the same 50 items per direction: ar to zh 0.739 (agree on 42 of 50), zh to ar 0.449 (agree on 34 of 50). The reviewer did not see any judge answer. The labelled sheets stay out of the repo because they contain FLORES+ text. The numbers come from `judge/analyze_agreement.py` and are saved in `judge/agreement.json`.
+- Calibration kappa against a bilingual human reviewer, on the same 50 items per direction: ar to zh 0.739 (agree on 42 of 50), zh to ar 0.449 (agree on 34 of 50). The reviewer did not see any judge answer. The reviewer labels (item IDs and choices only, no FLORES+ text) are in `judge/calibration_labels_*.csv`; the full sheets stay local. The numbers come from `judge/analyze_agreement.py` and are saved in `judge/agreement.json`.
 - Jev was not run because the bonus was dropped.
 
 ### Bonus experiments (`results/bonus/summary.md`)
