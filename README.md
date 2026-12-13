@@ -2,7 +2,7 @@
 
 COE025 Project 4. We translate Modern Standard Arabic into Simplified Chinese, and Chinese into Arabic, with one multilingual model. We compare a direct route with a route through English, and we judge the outputs with automatic metrics, an LLM judge and bilingual human reviewers.
 
-> **Status:** work in progress. Results tables are written by scripts into `results/` and copied here only at the end. Every number in this README must come from committed code.
+> **Status:** final submission. Every number in this README comes from committed files in `results/` and `judge/`.
 
 ## Who needs this translation
 
@@ -138,7 +138,7 @@ We do not use the UN Parallel Corpus because another group trains on it.
 | `bonus/names/` | Hard-language set: names that are also ordinary words |
 | `bonus/facts_graph/` | Facts translated through an entity–relation graph |
 | `bonus/subtitles/` | Subtitle scenes with a dramatic reveal |
-| `bonus/cross_group/` | Test written for another group, and their test run on our pair |
+| `bonus/cross_group/` | Cross-group test written for another group (not exchanged) |
 | `adapter/` | The trained LoRA adapter (`adapter_model.safetensors`, `adapter_config.json`) and `train_log.json` |
 | `outputs/` | Every model output as JSONL, named `<ar-zh or zh-ar>_<direct, pivot or adapter>.jsonl`, one line per test item with at least `id` and `output` (pivot files also keep `english_pivot`), plus settings, seed and date |
 | `results/` | Tables produced by scripts only. Never edited by hand |
@@ -164,11 +164,54 @@ python src/metrics.py               # outputs/ -> results/metrics.csv, results/s
 pytest                              # run the tests
 ```
 
-Further steps are added as each script is committed.
+
 
 ## Results
 
-Filled in from `results/` at the end of the project.
+Numbers below are copied from `results/metrics.csv`, `results/comet.csv`, `judge/FINDINGS.md` and `results/bonus/summary.md`. Raw BLEU is the course floor. "Norm" means punctuation-normalized (see `docs/problems_log.md`).
+
+### Automatic metrics (1,012 FLORES+ devtest sentences)
+
+| Direction | System | BLEU | BLEU norm | chrF++ | chrF++ norm | COMET |
+| --- | --- | --- | --- | --- | --- | --- |
+| ar to zh | adapter | 25.46 | 28.31 | 17.09 | 24.29 | 0.7784 |
+| ar to zh | direct | 22.43 | 27.03 | 15.85 | 23.32 | 0.7669 |
+| ar to zh | pivot | 23.06 | 27.69 | 16.76 | 23.71 | 0.7640 |
+| zh to ar | adapter | 9.53 | 10.92 | 37.58 | 38.28 | 0.7974 |
+| zh to ar | direct | 9.63 | 10.96 | 36.94 | 37.56 | 0.7875 |
+| zh to ar | pivot | 11.04 | 12.65 | 39.11 | 39.77 | 0.8058 |
+
+- zh to ar: the English pivot is best on every metric.
+- ar to zh: direct and pivot are close. The adapter has the highest BLEU, but part of its gain is punctuation: the gap to direct shrinks from 3.03 BLEU (raw) to 1.28 (normalized).
+
+### LLM judge (Claude, 150 items per direction, 3 rounds)
+
+| Direction | Round | Direct wins | Pivot wins | Ties | p |
+| --- | --- | --- | --- | --- | --- |
+| ar to zh | 1 blind | 76 | 61 | 13 | 0.23 |
+| ar to zh | 2 swapped | 75 | 65 | 10 | 0.45 |
+| ar to zh | 3 reference | 79 | 58 | 13 | 0.09 |
+| zh to ar | 1 blind | 52 | 95 | 3 | 0.0005 |
+| zh to ar | 2 swapped | 47 | 97 | 6 | below 0.0001 |
+| zh to ar | 3 reference | 45 | 103 | 2 | below 0.0001 |
+
+- zh to ar: the pivot is clearly better in all three rounds, which agrees with the metrics.
+- ar to zh: no significant difference. Direct is slightly ahead in every round.
+- The three rounds agree, so the result does not depend on the order of A and B or on showing the reference.
+
+### Judge agreement and calibration
+
+- Cohen's kappa between Claude and a 3-model council (Llama 3.3 70B, gpt-oss-120b, Mistral Small 3.1), on 50 items per direction: 0.744 for ar to zh and 0.457 for zh to ar. Judges rarely contradict each other; most disagreement is about whether two translations are close enough to call a tie.
+- Calibration kappa against bilingual human reviewers: not in this version, because the reviewers' labels were not back at submission time. The code to compute it is `judge/analyze_agreement.py`.
+- Jev was not run because the bonus was dropped.
+
+### Bonus experiments (`results/bonus/summary.md`)
+
+| Test | direct | pivot |
+| --- | --- | --- |
+| Names turned into English, then spelled out (of 100) | 2 | 15 |
+| Fact relations kept, ar to zh (of 39) | 22 | 25 |
+| Subtitle reveals kept (of 16) | 2 | 1 |
 
 ## License
 
