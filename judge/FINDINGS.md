@@ -1,0 +1,71 @@
+# Judging findings (for Aziz)
+
+Judging was done by Abdullah (Member 3). Everything here comes from `judge/judgments.jsonl` (Claude), `judge/council_judgments.jsonl` (council) and `judge/agreement.json`. None of these files contain FLORES+ text.
+
+## 1. Which route is better, direct or English pivot?
+
+Claude (`claude-sonnet-5-5`, prompt v1) judged 150 devtest items per direction in three rounds: blind, A and B swapped, and with the human reference. Non tie wins, exact two sided sign test:
+
+| Direction | Round | Direct | Pivot | Ties | p |
+| --- | --- | --- | --- | --- | --- |
+| ar to zh | 1 blind | 76 | 61 | 13 | 0.23 |
+| ar to zh | 2 swapped | 75 | 65 | 10 | 0.45 |
+| ar to zh | 3 reference | 79 | 58 | 13 | 0.09 |
+| zh to ar | 1 blind | 52 | 95 | 3 | 0.0005 |
+| zh to ar | 2 swapped | 47 | 97 | 6 | below 0.0001 |
+| zh to ar | 3 reference | 45 | 103 | 2 | below 0.0001 |
+
+- **zh to ar: the English pivot is clearly better**, in every round. This agrees with the BLEU and chrF++ in `results/metrics.csv` (pivot 11.04 and 39.11 against direct 9.63 and 36.94).
+- **ar to zh: no significant difference.** Direct is slightly ahead in every round, but no round reaches p below 0.05. BLEU and chrF++ also put the two routes close together (23.06 and 16.76 for pivot against 22.43 and 15.85 for direct).
+- The three rounds agree, so the result does not depend on which candidate is shown first or on whether the reference is shown.
+
+## 2. How the judges agree with one another
+
+The council is three models from three families on Cloudflare Workers AI: Llama 3.3 70B (Meta), gpt-oss-120b (OpenAI) and Mistral Small 3.1 (Mistral). Same prompt, same input, both orders, blind. It ran on the 50 reviewer items per direction, the same items the bilingual reviewers label. Claude's verdicts are restricted to those same 50 items below.
+
+Rules fixed before the results were seen:
+- A judge's verdict for an item is direct or pivot only if both orders pick the same system. If the two orders disagree, or either says tie, the verdict is tie (no stable preference). For Claude the two orders are rounds 1 and 2.
+- Council verdict for one order: the system chosen by at least 2 of the 3 models, otherwise tie. Orders are then combined with the rule above.
+- Kappa is Cohen's kappa over direct, pivot and tie.
+
+Pairwise kappa on the 50 items (agreement counts are given for the Claude and council pair):
+
+| Pair | ar to zh | zh to ar |
+| --- | --- | --- |
+| Claude and council | 0.744 (42 of 50) | 0.457 (34 of 50) |
+| Claude and Llama | 0.681 | 0.419 |
+| Claude and gpt-oss | 0.660 | 0.514 |
+| Claude and Mistral | 0.422 | 0.338 |
+| Llama and gpt-oss | 0.605 | 0.549 |
+| Llama and Mistral | 0.476 | 0.495 |
+| gpt-oss and Mistral | 0.316 | 0.439 |
+| Llama and council | 0.875 | 0.743 |
+| gpt-oss and council | 0.695 | 0.594 |
+| Mistral and council | 0.503 | 0.738 |
+
+- Agreement is substantial for ar to zh and moderate for zh to ar.
+- Mistral is the least aligned with Claude, and in ar to zh it calls tie far more often (21 of 50 items against 6 for Claude), so it is the member most responsible for disagreements there.
+- Council majority ties from a 1 to 1 to 1 split: 3 of 100 order verdicts in each direction.
+- Label counts per judge (direct, pivot, tie) are in `judge/agreement.json`.
+
+## 3. Disagreements between Claude and the council
+
+From `judge/list_disagreements.py` (local CSVs, they contain FLORES+ text and are not committed):
+- ar to zh: 8 of 50 items. 0 opposite choices; 4 Claude pivot against council tie, 2 Claude tie against council direct, 2 Claude direct against council tie.
+- zh to ar: 16 of 50 items. 2 opposite choices (1 Claude direct against council pivot, 1 Claude pivot against council direct); the other 14 involve a tie.
+
+So the judges rarely contradict each other. Almost all disagreement is about whether two translations are close enough to call a tie.
+
+Reading of the individual disagreements: to be added after the rows have been read.
+
+## 4. Calibration against the bilingual reviewers
+
+To be added when the reviewers return the labelled sheets (`reviewer_labels_ar-zh.csv` and `reviewer_labels_zh-ar.csv` in `judge/`, local only). Run `py -3.12 judge/analyze_agreement.py` again to get the calibration kappa per direction.
+
+## 5. Limits to state in the report
+
+- The council is made of open weight models served on Cloudflare Workers AI. It is not a GPT, Gemini or Claude panel and must not be described as one.
+- The council covers 50 items per direction, Claude covers 150.
+- gpt-oss-120b is a reasoning model run with low reasoning effort through the Responses API; temperature 0 was set only for the other two members.
+- Jev, the bonus judge, was not run because the bonus was dropped.
+- The judge prompt v1 was checked only on FLORES+ dev and never changed after the devtest runs started.

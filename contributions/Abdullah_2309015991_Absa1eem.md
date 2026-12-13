@@ -9,6 +9,11 @@ Student number 2309015991. Role: Member 3, judging (README lists me as "Abudalla
 - **Dev-only prompt check** (`judge/tune_dev.py`, `judge/dev_tuning_v1.json`): the prompt was checked on FLORES+ dev, never devtest. For 20 dev sentences per direction, the intact human reference was paired with a broken copy (cut in half, or the reference of a different sentence), in both orders.
 - **Tools**: `judge/status.py` (tally and failure reasons), `judge/cf_check.py` (checks the Cloudflare Workers AI token), `judge/debug_reply.py` (shows one judge reply on the local console).
 - **Log** (`judge/judgments.jsonl`): one line per call with direction, item id, round, which system was A and B, verdict, model id, prompt version, date and token counts. It holds no FLORES+ text, because the professor asked that source and reference text stay out of the public repo.
+- **Reviewer sheets** (`judge/make_reviewer_sheet.py`, `judge/reviewer_items.json`, `tests/test_reviewer_sheet.py`): picks 50 of the 150 judged items per direction (seed 42) and writes blind CSV sheets with the source and the two candidates in the round 1 order, no system labels. Only the item ids are committed; the sheets contain FLORES+ text, are git ignored and were sent privately to the reviewer.
+- **Council** (`judge/run_council.py`, `tests/test_council.py`, `judge/council_judgments.jsonl`): three models from three families on Cloudflare Workers AI, `@cf/meta/llama-3.3-70b-instruct-fp8-fast`, `@cf/openai/gpt-oss-120b` and `@cf/mistralai/mistral-small-3.1-24b-instruct`. Same system prompt (the judge prompt v1) and the same input for all three, blind, both A/B orders, on the 50 reviewer items per direction (200 calls per model, 600 in total, 0 errors). The exact model id of every call is logged. The script estimates Neurons per call and stops cleanly if the free daily quota is reached.
+- **Agreement analysis** (`judge/analyze_agreement.py`, `tests/test_agreement.py`, `judge/agreement.json`): pairwise Cohen's kappa between Claude, each council member and the council majority, per direction, plus the calibration kappa against the reviewer labels once they exist. The rules were fixed before the results were seen (see `judge/FINDINGS.md`).
+- **Disagreement lister** (`judge/list_disagreements.py`): writes local, git ignored CSVs of the items where Claude and the council disagree, for reading.
+- **Protected zip** (`judge/make_protected_zip.py`): puts the FLORES+ items used into an AES encrypted zip, as the professor asked. The password is typed at run time and sent only to the professor.
 - **Professor emails**: asked how to get Jev access and whether FLORES+ text may stay out of the repo (yes), then asked whether the council may use three vendors through Cloudflare Workers AI (yes, with five conditions: different model families, a tie rule decided in advance, same prompt and temperature 0, check the free budget first, state the limitation).
 
 ## Results (150 items per direction, direct against pivot, from `judge/status.py`)
@@ -38,6 +43,17 @@ Dev check of prompt v1 (intact reference against a broken copy): ar to zh 19/19 
 - **Privacy.** Cloudflare Workers AI states that customer content is not used to train models, so the Cloudflare route is compatible with the FLORES+ terms. The free Gemini tier was not used because its terms allow training on submitted content.
 - **Windows setup.** Clone failures on a slow connection (used a partial sparse clone), line-ending noise after the clone (reset with `git checkout -- .`), and Python 3.15 as the default (used 3.12). See `docs/problems_log.md`.
 
-## Not done yet
+## Council and agreement (50 reviewer items per direction, details in `judge/FINDINGS.md`)
 
-Selecting the 50 held-out items per direction for the bilingual reviewers (with Aziz), the Jev run, the council of three models on Cloudflare Workers AI with the tie rule, the pairwise and calibration kappa, and the written findings from the disagreements. Judge and council results are not a substitute for the reviewers, and this baseline uses one judge model on a 150-item sample.
+- Claude against the council majority: kappa 0.74 (agree on 42 of 50) for ar to zh and 0.46 (34 of 50) for zh to ar.
+- Council majority ties: 3 of 100 order verdicts per direction (1 to 1 to 1 splits).
+- Claude and the council almost never contradict each other. They chose opposite systems on 0 items for ar to zh and 2 items for zh to ar; the other disagreements (8 and 16 items) involve a tie on one side.
+- Calibration kappa against the bilingual reviewers: pending the returned reviewer sheets.
+
+## Limitations
+
+- The council uses three open weight models served on Cloudflare Workers AI. It is not a panel of GPT, Gemini or Claude flagship models and must not be described as one.
+- The council ran on the 50 reviewer items per direction, not on all 150 judged items. Claude ran on all 150.
+- `gpt-oss-120b` is a reasoning model called through the Responses API with low reasoning effort; temperature 0 was set for the other two members but not for this one.
+- Jev (the bonus) was not run because the bonus was dropped by the team.
+- The reviewer calibration depends on a small number of human labels and does not replace a large human evaluation.
