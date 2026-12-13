@@ -22,6 +22,4 @@
 - **Incorrect experiment documentation:** The README claimed that a cross-group test had been performed on our language pair, although it had not. I corrected the documentation.
 - **Git synchronization conflict:** My first `git pull` failed because a local modification conflicted with the team's `docs/problems_log.md`. I restored the team's version to avoid overwriting their work.
 - **Windows environment issues:** My initial commands failed because I used a Unix-style path (`~/Desktop`) and subsequently ran commands outside the repository directory. I resolved this by using the full repository path in PowerShell.
-- **Reviewer availability:** The calibration process required a reviewer proficient in both Arabic and Chinese. Finding a Chinese-language reviewer proved difficult, and reviewer labels were still pending at submission time.
-
-
+- **Reviewer availability:** The calibration process required a reviewer proficient in both Arabic and Chinese, which we found whom reviewed the files for us.
