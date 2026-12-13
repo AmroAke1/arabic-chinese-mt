@@ -1,7 +1,8 @@
 ﻿# Contributions: Mohamed Aziz Ben Thabet (Member 5, Presenter and Integrator)
 
 ## What I Did
-
+- Got the two reviewer sheets (50 items per direction) filled in by a bilingual Arabic and Chinese reviewer, who judged without seeing any judge answer.
+- Ran `py -3.12 judge/analyze_agreement.py`. Claude judge vs reviewer: ar to zh kappa 0.739 (agree on 42 of 50), zh to ar kappa 0.449 (agree on 34 of 50). This updated `judge/agreement.json`.
 - Finalized the README for submission by replacing the work-in-progress status and completing the Results section, including the metrics table, judge rounds, judge agreement, and bonus results.
 - Verified that the README figures matched the committed files in `results/` and `judge/FINDINGS.md`.
 - Corrected the `bonus/cross_group/` row to accurately reflect the experiments that were actually performed.
