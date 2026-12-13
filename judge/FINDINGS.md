@@ -56,7 +56,9 @@ From `judge/list_disagreements.py` (local CSVs, they contain FLORES+ text and ar
 
 So the judges rarely contradict each other. Almost all disagreement is about whether two translations are close enough to call a tie.
 
-Reading of the individual disagreements: to be added after the rows have been read.
+Reading of the individual disagreements (zh to ar, 16 items, read against the Chinese source, the English pivot sentence and the human reviewer label): Claude agreed with the reviewer on 9 of 16, the council on 3 of 16, and neither on 4. Both items where Claude and the council chose opposite systems (ids 21 and 255) went to Claude. In the 4 items where neither matched the reviewer, Claude had said tie and the council had picked a system the reviewer did not. The reviewer chose pivot in 6, direct in 7 and tie in 3 of the 16, so the disagreements do not point to a bias toward one route.
+
+What the reading shows: in ids 21 and 659 the English middle step changed the meaning (best actor and best actress became best supporting actress twice; "unpopular" became "unreasonable") and the pivot Arabic copied the error, while the reviewer preferred direct. In id 543 both routes mistranslated the same term (the pivot gives "loopholes", direct gives "gap"), so the choice there is a close call. In ids 255 and 515 the two Arabic versions say the same thing, so a tie would also have been fair. Direct is not clean either: in id 21 it renders "respectively" as "for example". The ar to zh disagreements (8 items, none with opposite choices) have not been read.
 
 ## 4. Calibration against the bilingual reviewers
 
