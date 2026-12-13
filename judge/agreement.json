@@ -1,0 +1,168 @@
+{
+  "ar-zh": {
+    "items_judged_by_all": 50,
+    "council_order_verdicts_that_were_ties": 3,
+    "label_counts": {
+      "claude": {
+        "pivot": 24,
+        "tie": 6,
+        "direct": 20
+      },
+      "llama": {
+        "pivot": 18,
+        "direct": 22,
+        "tie": 10
+      },
+      "gptoss": {
+        "pivot": 19,
+        "tie": 14,
+        "direct": 17
+      },
+      "mistral": {
+        "pivot": 16,
+        "tie": 21,
+        "direct": 13
+      },
+      "council": {
+        "pivot": 20,
+        "direct": 20,
+        "tie": 10
+      }
+    },
+    "judge_pairs": {
+      "claude vs llama": {
+        "items": 50,
+        "agree": 40,
+        "kappa": 0.681
+      },
+      "claude vs gptoss": {
+        "items": 50,
+        "agree": 39,
+        "kappa": 0.66
+      },
+      "claude vs mistral": {
+        "items": 50,
+        "agree": 30,
+        "kappa": 0.422
+      },
+      "claude vs council": {
+        "items": 50,
+        "agree": 42,
+        "kappa": 0.744
+      },
+      "llama vs gptoss": {
+        "items": 50,
+        "agree": 37,
+        "kappa": 0.605
+      },
+      "llama vs mistral": {
+        "items": 50,
+        "agree": 32,
+        "kappa": 0.476
+      },
+      "llama vs council": {
+        "items": 50,
+        "agree": 46,
+        "kappa": 0.875
+      },
+      "gptoss vs mistral": {
+        "items": 50,
+        "agree": 27,
+        "kappa": 0.316
+      },
+      "gptoss vs council": {
+        "items": 50,
+        "agree": 40,
+        "kappa": 0.695
+      },
+      "mistral vs council": {
+        "items": 50,
+        "agree": 33,
+        "kappa": 0.503
+      }
+    }
+  },
+  "zh-ar": {
+    "items_judged_by_all": 50,
+    "council_order_verdicts_that_were_ties": 3,
+    "label_counts": {
+      "claude": {
+        "tie": 10,
+        "direct": 11,
+        "pivot": 29
+      },
+      "llama": {
+        "direct": 15,
+        "tie": 12,
+        "pivot": 23
+      },
+      "gptoss": {
+        "tie": 11,
+        "direct": 10,
+        "pivot": 29
+      },
+      "mistral": {
+        "tie": 11,
+        "direct": 14,
+        "pivot": 25
+      },
+      "council": {
+        "direct": 15,
+        "pivot": 27,
+        "tie": 8
+      }
+    },
+    "judge_pairs": {
+      "claude vs llama": {
+        "items": 50,
+        "agree": 32,
+        "kappa": 0.419
+      },
+      "claude vs gptoss": {
+        "items": 50,
+        "agree": 36,
+        "kappa": 0.514
+      },
+      "claude vs mistral": {
+        "items": 50,
+        "agree": 30,
+        "kappa": 0.338
+      },
+      "claude vs council": {
+        "items": 50,
+        "agree": 34,
+        "kappa": 0.457
+      },
+      "llama vs gptoss": {
+        "items": 50,
+        "agree": 36,
+        "kappa": 0.549
+      },
+      "llama vs mistral": {
+        "items": 50,
+        "agree": 34,
+        "kappa": 0.495
+      },
+      "llama vs council": {
+        "items": 50,
+        "agree": 42,
+        "kappa": 0.743
+      },
+      "gptoss vs mistral": {
+        "items": 50,
+        "agree": 33,
+        "kappa": 0.439
+      },
+      "gptoss vs council": {
+        "items": 50,
+        "agree": 38,
+        "kappa": 0.594
+      },
+      "mistral vs council": {
+        "items": 50,
+        "agree": 42,
+        "kappa": 0.738
+      }
+    }
+  }
+}
